@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Byld IQ brand motion</title>
+<meta name="claude:search" content="Brand motion kit for Byld IQ: animated loading states drawn like blueprints, with controls for backdrop, size and speed, examples in product screens, motion rules and copyable code. Also called loaders, spinners, a loading animation library or a motion style guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono&family=Plus+Jakarta+Sans:wght@600&display=swap">
+<style>
+/* Byld IQ loading states
+   Six loaders drawn in the brand's blueprint language. Keyframes only: no
+   reset, no dependencies. Colors come from the site's design tokens when they
+   exist (so dark mode needs nothing extra) and fall back to the same values
+   anywhere else. Override --byl-ink / --byl-accent / --byl-quiet per surface. */
+
+.byl {
+  --byl-ink: var(--color-foreground, #0b0b10);
+  --byl-accent: var(--color-accent, #4d5bff);
+  --byl-quiet: var(--color-muted, #8f909c);
+  --byl-dur: 2.4s;
+  --byl-settle: cubic-bezier(0, 0, 0.2, 1);
+  --byl-draw: cubic-bezier(0.4, 0, 0.2, 1);
+
+  display: inline-block;
+  width: 96px;
+  height: 96px;
+  line-height: 0;
+}
+
+.byl svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.byl svg * {
+  transform-box: view-box;
+}
+
+.byl .b-ink {
+  fill: none;
+  stroke: var(--byl-ink);
+}
+.byl .b-accent {
+  fill: none;
+  stroke: var(--byl-accent);
+}
+.byl .b-quiet {
+  fill: none;
+  stroke: var(--byl-quiet);
+}
+.byl .f-ink {
+  fill: var(--byl-ink);
+}
+.byl .f-accent {
+  fill: var(--byl-accent);
+}
+.byl .f-quiet {
+  fill: var(--byl-quiet);
+}
+
+.byl [pathLength] {
+  stroke-dasharray: 1 2;
+}
+
+/* draft: the plan draws itself ------------------------------------------- */
+
+.byl-draft .d-guide {
+  stroke-width: 2;
+  opacity: 0.55;
+  animation: byl-guide var(--byl-dur) var(--byl-draw) infinite;
+}
+.byl-draft .d-wall {
+  stroke-width: 7;
+  animation: byl-wall var(--byl-dur) var(--byl-draw) infinite;
+}
+.byl-draft .d-room {
+  transform-origin: 78px 78px;
+  animation: byl-room var(--byl-dur) var(--byl-settle) infinite;
+}
+
+@keyframes byl-guide {
+  0%,
+  100% {
+    stroke-dashoffset: 0.55;
+  }
+  18%,
+  82% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes byl-wall {
+  0%,
+  8% {
+    stroke-dashoffset: 1.01;
+  }
+  48%,
+  74% {
+    stroke-dashoffset: 0;
+  }
+  98%,
+  100% {
+    stroke-dashoffset: -1.01;
+  }
+}
+@keyframes byl-room {
+  0%,
+  46% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  58%,
+  76% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  88%,
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* wireframe: skeleton placeholder ---------------------------------------- */
+
+.byl-wireframe .w-base {
+  opacity: 0.26;
+}
+.byl-wireframe .w-sweep {
+  animation: byl-sweep var(--byl-dur) linear infinite;
+}
+
+@keyframes byl-sweep {
+  0% {
+    transform: translateX(-10px);
+  }
+  100% {
+    transform: translateX(210px);
+  }
+}
+
+/* survey: read row by row ------------------------------------------------ */
+
+.byl-survey .s-dot {
+  opacity: 0.55;
+}
+.byl-survey .s-line {
+  animation: byl-survey-line var(--byl-dur) linear infinite;
+}
+.byl-survey .s-edge {
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.byl-survey .s-edge-1 {
+  animation: byl-edge-1 var(--byl-dur) linear infinite;
+}
+.byl-survey .s-edge-2 {
+  animation: byl-edge-2 var(--byl-dur) linear infinite;
+}
+.byl-survey .s-edge-3 {
+  animation: byl-edge-3 var(--byl-dur) linear infinite;
+}
+.byl-survey .s-node {
+  animation: var(--byl-dur) var(--byl-settle) infinite;
+}
+.byl-survey .s-node-1 {
+  transform-origin: 24px 24px;
+  animation-name: byl-node-1;
+}
+.byl-survey .s-node-2 {
+  transform-origin: 72px 48px;
+  animation-name: byl-node-2;
+}
+.byl-survey .s-node-3 {
+  transform-origin: 96px 72px;
+  animation-name: byl-node-3;
+}
+.byl-survey .s-node-4 {
+  transform-origin: 48px 96px;
+  animation-name: byl-node-4;
+}
+
+@keyframes byl-survey-line {
+  0% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  5%,
+  68% {
+    opacity: 1;
+  }
+  72%,
+  100% {
+    transform: translateY(108px);
+    opacity: 0;
+  }
+}
+@keyframes byl-edge-1 {
+  0%,
+  9% {
+    stroke-dashoffset: 1.01;
+    opacity: 1;
+  }
+  27%,
+  88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  97%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes byl-edge-2 {
+  0%,
+  27% {
+    stroke-dashoffset: 1.01;
+    opacity: 1;
+  }
+  45%,
+  88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  97%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes byl-edge-3 {
+  0%,
+  45% {
+    stroke-dashoffset: 1.01;
+    opacity: 1;
+  }
+  63%,
+  88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  97%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes byl-node-1 {
+  0%,
+  8% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  15%,
+  88% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  97%,
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@keyframes byl-node-2 {
+  0%,
+  26% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  33%,
+  88% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  97%,
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@keyframes byl-node-3 {
+  0%,
+  44% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  51%,
+  88% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  97%,
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@keyframes byl-node-4 {
+  0%,
+  62% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  69%,
+  88% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  97%,
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* compass: a straight swap for a generic spinner ------------------------- */
+
+.byl-compass .c-track {
+  stroke-width: 8;
+  opacity: 0.24;
+}
+.byl-compass .c-tick {
+  stroke-width: 4;
+}
+.byl-compass .c-arc {
+  stroke-width: 8;
+}
+.byl-compass .c-turn {
+  transform-origin: 60px 60px;
+  animation: byl-turn var(--byl-dur) linear infinite;
+}
+
+@keyframes byl-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* stack: layers lock into place ------------------------------------------ */
+
+.byl-stack .k-site {
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  opacity: 0.6;
+}
+.byl-stack .k-layer {
+  animation: var(--byl-dur) var(--byl-settle) infinite;
+}
+.byl-stack .k-layer-1 {
+  animation-name: byl-layer-1;
+}
+.byl-stack .k-layer-2 {
+  animation-name: byl-layer-2;
+}
+.byl-stack .k-layer-3 {
+  animation-name: byl-layer-3;
+}
+.byl-stack .k-shade {
+  fill: #000;
+  opacity: 0.16;
+}
+.byl-stack .k-shade-deep {
+  fill: #000;
+  opacity: 0.32;
+}
+
+@keyframes byl-layer-1 {
+  0% {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
+  20%,
+  80% {
+    transform: none;
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+@keyframes byl-layer-2 {
+  0%,
+  14% {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
+  34%,
+  80% {
+    transform: none;
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+@keyframes byl-layer-3 {
+  0%,
+  28% {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
+  48%,
+  80% {
+    transform: none;
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+/* node: legible down to 16px --------------------------------------------- */
+
+.byl-node .n-core {
+  transform-origin: 60px 60px;
+  animation: byl-core var(--byl-dur) var(--byl-draw) infinite;
+}
+.byl-node .n-ring {
+  stroke-width: 4;
+  transform-origin: 60px 60px;
+}
+.byl-node .n-ring-1 {
+  animation: byl-ring-1 var(--byl-dur) linear infinite;
+}
+.byl-node .n-ring-2 {
+  animation: byl-ring-2 var(--byl-dur) linear infinite;
+}
+
+@keyframes byl-core {
+  0%,
+  50%,
+  100% {
+    transform: scale(1);
+  }
+  12%,
+  62% {
+    transform: scale(1.12);
+  }
+}
+@keyframes byl-ring-1 {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+  }
+  72%,
+  100% {
+    transform: scale(2.7);
+    opacity: 0;
+  }
+}
+@keyframes byl-ring-2 {
+  0%,
+  22% {
+    transform: scale(2.7);
+    opacity: 0;
+  }
+  22.01%,
+  50% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  50.01% {
+    transform: scale(1);
+    opacity: 0.4;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+  }
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+/* reduced motion: every loader rests in a finished, readable state -------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .byl * {
+    animation: none !important;
+  }
+  .byl-wireframe .w-base {
+    opacity: 1;
+  }
+  .byl-wireframe .w-lit {
+    display: none;
+  }
+  .byl-survey .s-line {
+    opacity: 0;
+  }
+  .byl-compass .c-turn {
+    transform: rotate(-35deg);
+  }
+  .byl-node .n-ring-1 {
+    transform: scale(1.6);
+    opacity: 0.35;
+  }
+  .byl-node .n-ring-2 {
+    transform: scale(2.2);
+    opacity: 0.2;
+  }
+}
+
+
+
+.hero-art [pathLength] { stroke-dasharray: 1 2; }
+.hero-art .h-guide { fill: none; stroke: var(--color-accent); stroke-width: 1; opacity: .38; }
+.hero-art .h-line { fill: none; stroke-width: 2.4; }
+.hero-art .h-ink { stroke: var(--color-foreground); }
+.hero-art .h-solid { fill: var(--color-foreground); fill-rule: evenodd; }
+.hero-art .h-trace { opacity: 0; }
+.play .h-guide { animation: h-guide .5s cubic-bezier(.4,0,.2,1) calc(var(--i) * 40ms) backwards, h-rest .4s linear 1.55s backwards; }
+.play .h-trace { animation: h-trace 1.5s linear calc(var(--i) * 60ms) backwards; }
+.play .h-line { animation: h-draw .75s cubic-bezier(.4,0,.2,1) calc(.3s + var(--i) * 60ms) backwards; }
+.play .h-fill { animation: h-fill .4s cubic-bezier(0,0,.2,1) calc(1s + var(--i) * 60ms) backwards; }
+@keyframes h-guide { from { stroke-dashoffset: 1.01; } }
+@keyframes h-rest { from { opacity: .9; } }
+@keyframes h-draw { from { stroke-dashoffset: 1.01; } }
+@keyframes h-trace { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes h-fill { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero-art * { animation: none !important; } }
+
+:root {
+  color-scheme: light dark;
+  --color-background: light-dark(#ffffff, #0b0b10);
+  --color-foreground: light-dark(#0b0b10, #f7f7f8);
+  --color-raised: light-dark(#f7f7f8, #16171e);
+  --color-border: light-dark(#dcdce1, #30313d);
+  --color-muted: light-dark(#6b6c7a, #9b9ca8);
+  --color-accent: light-dark(#4d5bff, #7f8bff);
+  --blueprint: light-dark(rgb(77 91 255 / 0.13), rgb(127 139 255 / 0.14));
+  --display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-padding-top: 80px;
+}
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font:
+    16px/1.6 Inter,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+.band {
+  padding: clamp(44px, 6vw, 88px) max(5vw, 16px);
+}
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(32px, 4.4vw, 48px);
+}
+h2 {
+  font-size: clamp(25px, 3vw, 34px);
+}
+h3 {
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+p {
+  margin: 0;
+}
+.lead {
+  color: var(--color-muted);
+  max-width: 62ch;
+  margin-top: 14px;
+}
+a {
+  color: var(--color-accent);
+}
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.hero {
+  position: relative;
+  border-bottom: 1px solid var(--color-border);
+  background:
+    linear-gradient(var(--blueprint) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, var(--blueprint) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--color-background);
+}
+.hero-art {
+  display: block;
+  width: min(980px, 100%);
+  margin: 0 auto;
+  height: auto;
+}
+.replay {
+  position: absolute;
+  right: max(5vw, 16px);
+  bottom: 18px;
+}
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px 56px;
+  align-items: start;
+}
+.intro .lead {
+  margin-top: 6px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-background);
+  font-weight: 500;
+}
+.btn:hover {
+  border-color: var(--color-accent);
+}
+
+.rail {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--color-background);
+  border-block: 1px solid var(--color-border);
+  padding: 10px max(5vw, 16px);
+}
+.rail .inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  align-items: center;
+}
+.ctl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+.seg {
+  display: flex;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.seg button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+}
+.seg button + button {
+  border-left: 1px solid var(--color-border);
+}
+.seg button[aria-pressed="true"] {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+.seg button:focus-visible {
+  outline-offset: -3px;
+}
+input[type="range"] {
+  width: 130px;
+  height: 44px;
+  accent-color: var(--color-accent);
+}
+output {
+  min-width: 5ch;
+  color: var(--color-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--color-border);
+  border: 1px solid var(--color-border);
+  margin-top: 36px;
+}
+.cell {
+  background: var(--color-background);
+  display: flex;
+  flex-direction: column;
+}
+.stage {
+  height: 252px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  transition: background-color 0.2s;
+}
+.stage.light {
+  color-scheme: light;
+}
+.stage.dark {
+  color-scheme: dark;
+}
+.stage.brand {
+  background: #4d5bff;
+}
+.stage.brand .byl {
+  --byl-ink: #ffffff;
+  --byl-accent: #0b0b10;
+  --byl-quiet: #c3c9ff;
+}
+.about {
+  padding: 20px 22px 24px;
+  border-top: 1px solid var(--color-border);
+  flex: 1;
+}
+.about p {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.tint {
+  background: var(--color-raised);
+}
+.uses {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 36px;
+}
+.mock {
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 26px;
+}
+.mock.wide {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  min-height: 400px;
+}
+.mock .note {
+  font-size: 15px;
+  color: var(--color-muted);
+}
+.mock .byl {
+  flex: none;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.primary {
+  flex: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px 0 14px;
+  border-radius: 8px;
+  background: #4d5bff;
+  color: #fff;
+  font-weight: 500;
+}
+.primary .byl {
+  --byl-ink: #fff;
+  --byl-accent: #fff;
+  --byl-quiet: #c3c9ff;
+}
+
+.rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 56px;
+  margin-top: 36px;
+}
+.rules p {
+  margin-top: 8px;
+  color: var(--color-muted);
+}
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+.code {
+  margin-top: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-background);
+  overflow: hidden;
+}
+.code header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 8px 8px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+pre {
+  margin: 0;
+  padding: 20px;
+  overflow-x: auto;
+  font: 14px/1.7 var(--mono);
+  font-variant-ligatures: none;
+}
+pre code {
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+
+@media (max-width: 980px) {
+  .sheet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .intro,
+  .uses,
+  .rules {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rail {
+    position: static;
+  }
+  .mock.wide {
+    min-height: 340px;
+  }
+}
+@media (max-width: 560px) {
+  .sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .seg button {
+    padding: 0 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    transition: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="hero band" id="hero">
+  <svg class="hero-art" viewBox="0 0 818 377" role="img" aria-label="Byld IQ"><defs></defs><path class="h-guide" style="--i:0" pathLength="1" d="M0 92.0H818"/><path class="h-guide" style="--i:1" pathLength="1" d="M0 132.8H818"/><path class="h-guide" style="--i:2" pathLength="1" d="M0 241.0H818"/><path class="h-guide" style="--i:3" pathLength="1" d="M0 285.0H818"/><path class="h-guide" style="--i:2" pathLength="1" d="M84.0 0V377"/><path class="h-guide" style="--i:2.5" pathLength="1" d="M198.2 0V377"/><path class="h-guide" style="--i:3" pathLength="1" d="M205.2 0V377"/><path class="h-guide" style="--i:3.5" pathLength="1" d="M314.6 0V377"/><path class="h-guide" style="--i:4" pathLength="1" d="M326.0 0V377"/><path class="h-guide" style="--i:4.5" pathLength="1" d="M348.6 0V377"/><path class="h-guide" style="--i:5" pathLength="1" d="M366.6 0V377"/><path class="h-guide" style="--i:5.5" pathLength="1" d="M478.6 0V377"/><path class="h-guide" style="--i:6" pathLength="1" d="M534.2 0V377"/><path class="h-guide" style="--i:6.5" pathLength="1" d="M557.8 0V377"/><path class="h-guide" style="--i:7" pathLength="1" d="M580.2 0V377"/><path class="h-guide" style="--i:7.5" pathLength="1" d="M733.8 0V377"/><g class="h-trace" style="--i:0"><g transform="translate(68.6 241.0)"><path class="h-line h-ink" pathLength="1" d="M78.4 0L15.4 0L15.4-149L78.2-149Q92.2-149 102.4-144.1Q112.6-139.2 118-130.1Q123.4-121 123.4-108.6L123.4-108.6Q123.4-97.8 118-89L118-89Q114.8-84 110-80.2L110-80.2Q114.2-77.8 117.4-74.8L117.4-74.8Q123.8-68.6 126.7-61Q129.6-53.4 129.6-45L129.6-45Q129.6-24 115.9-12Q102.2 0 78.4 0L78.4 0Z"/><path class="h-line h-ink" pathLength="1" d="M39-68.8L39-21L80.2-21Q92-21 99-27.5Q106-34 106-44.8L106-44.8Q106-55.8 99-62.3Q92-68.8 80.2-68.8L80.2-68.8L39-68.8Z"/><path class="h-line h-ink" pathLength="1" d="M39-128.6L39-89.6L78.8-89.6Q88.4-89.6 94.2-95.1Q100-100.6 100-109.6Q100-118.6 94.2-123.6Q88.4-128.6 78.8-128.6L78.8-128.6L39-128.6Z"/></g></g><g class="h-fill" style="--i:0"><path class="h-solid" transform="translate(68.6 241.0)" d="M78.4 0L15.4 0L15.4-149L78.2-149Q92.2-149 102.4-144.1Q112.6-139.2 118-130.1Q123.4-121 123.4-108.6L123.4-108.6Q123.4-97.8 118-89L118-89Q114.8-84 110-80.2L110-80.2Q114.2-77.8 117.4-74.8L117.4-74.8Q123.8-68.6 126.7-61Q129.6-53.4 129.6-45L129.6-45Q129.6-24 115.9-12Q102.2 0 78.4 0L78.4 0ZM39-68.8L39-21L80.2-21Q92-21 99-27.5Q106-34 106-44.8L106-44.8Q106-55.8 99-62.3Q92-68.8 80.2-68.8L80.2-68.8L39-68.8ZM39-128.6L39-89.6L78.8-89.6Q88.4-89.6 94.2-95.1Q100-100.6 100-109.6Q100-118.6 94.2-123.6Q88.4-128.6 78.8-128.6L78.8-128.6L39-128.6Z"/></g><g class="h-trace" style="--i:1"><g transform="translate(68.6 241.0)"><path class="h-line h-ink" pathLength="1" d="M157.2 44L157.2 44Q153.2 44 149.3 43.3Q145.4 42.6 142.2 41.2L142.2 41.2L142.2 21.8Q144.6 22.4 148 22.9Q151.4 23.4 154.6 23.4L154.6 23.4Q164 23.4 168.5 19.3Q173 15.2 176.6 6.8L176.6 6.8L179.6 0L136.6-108.2L160.8-108.2L191.2-28.8L221.6-108.2L246-108.2L198.2 11.8Q194.4 21.4 188.7 28.7Q183 36 175.3 40Q167.6 44 157.2 44Z"/></g></g><g class="h-fill" style="--i:1"><path class="h-solid" transform="translate(68.6 241.0)" d="M157.2 44L157.2 44Q153.2 44 149.3 43.3Q145.4 42.6 142.2 41.2L142.2 41.2L142.2 21.8Q144.6 22.4 148 22.9Q151.4 23.4 154.6 23.4L154.6 23.4Q164 23.4 168.5 19.3Q173 15.2 176.6 6.8L176.6 6.8L179.6 0L136.6-108.2L160.8-108.2L191.2-28.8L221.6-108.2L246-108.2L198.2 11.8Q194.4 21.4 188.7 28.7Q183 36 175.3 40Q167.6 44 157.2 44Z"/></g><g class="h-trace" style="--i:2"><g transform="translate(68.6 241.0)"><path class="h-line h-ink" pathLength="1" d="M280 0L257.4 0L257.4-151.4L280-151.4L280 0Z"/></g></g><g class="h-fill" style="--i:2"><path class="h-solid" transform="translate(68.6 241.0)" d="M280 0L257.4 0L257.4-151.4L280-151.4L280 0Z"/></g><g class="h-trace" style="--i:3"><g transform="translate(68.6 241.0)"><path class="h-line h-ink" pathLength="1" d="M352.4 2.4L352.4 2.4Q336.8 2.4 324.5-5.1Q312.2-12.6 305.1-25.4Q298.0-38.2 298.0-54.2Q298.0-70.2 305.2-83Q312.4-95.8 324.6-103.2Q336.8-110.6 352.2-110.6L352.2-110.6Q365.2-110.6 375.2-105.4L375.2-105.4Q382.6-101.6 387.6-95.6L387.6-95.6L387.6-151.4L410.0-151.4L410.0 0L388.6 0L388.6-13.8Q383.4-6.8 375.2-2.8L375.2-2.8Q364.8 2.4 352.4 2.4Z"/><path class="h-line h-ink" pathLength="1" d="M354.6-18.6L354.6-18.6Q364.0-18.6 371.5-23.2Q379.0-27.8 383.3-35.9Q387.6-44 387.6-54.2Q387.6-64.4 383.3-72.4Q379.0-80.4 371.5-85Q364.0-89.6 354.6-89.6Q345.2-89.6 337.6-85Q330.0-80.4 325.8-72.4Q321.6-64.4 321.6-54.2Q321.6-44 325.8-35.9Q330.0-27.8 337.5-23.2Q345.0-18.6 354.6-18.6Z"/></g></g><g class="h-fill" style="--i:3"><path class="h-solid" transform="translate(68.6 241.0)" d="M352.4 2.4L352.4 2.4Q336.8 2.4 324.5-5.1Q312.2-12.6 305.1-25.4Q298.0-38.2 298.0-54.2Q298.0-70.2 305.2-83Q312.4-95.8 324.6-103.2Q336.8-110.6 352.2-110.6L352.2-110.6Q365.2-110.6 375.2-105.4L375.2-105.4Q382.6-101.6 387.6-95.6L387.6-95.6L387.6-151.4L410.0-151.4L410.0 0L388.6 0L388.6-13.8Q383.4-6.8 375.2-2.8L375.2-2.8Q364.8 2.4 352.4 2.4ZM354.6-18.6L354.6-18.6Q364.0-18.6 371.5-23.2Q379.0-27.8 383.3-35.9Q387.6-44 387.6-54.2Q387.6-64.4 383.3-72.4Q379.0-80.4 371.5-85Q364.0-89.6 354.6-89.6Q345.2-89.6 337.6-85Q330.0-80.4 325.8-72.4Q321.6-64.4 321.6-54.2Q321.6-44 325.8-35.9Q330.0-27.8 337.5-23.2Q345.0-18.6 354.6-18.6Z"/></g><g class="h-trace" style="--i:4"><g transform="translate(68.6 241.0)"><path class="h-line h-ink" pathLength="1" d="M489.2 0L465.6 0L465.6-149L489.2-149L489.2 0Z"/></g></g><g class="h-fill" style="--i:4"><path class="h-solid" transform="translate(68.6 241.0)" d="M489.2 0L465.6 0L465.6-149L489.2-149L489.2 0Z"/></g><g class="h-trace" style="--i:5"><g transform="translate(68.6 241.0)"><path class="h-line h-ink" pathLength="1" d="M588.4 2.4L588.4 2.4Q572.2 2.4 558.3-3.4Q544.4-9.2 533.9-19.6Q523.4-30 517.5-44Q511.6-58 511.6-74.6Q511.6-91.2 517.5-105.3Q523.4-119.4 533.8-129.7Q544.2-140 558.2-145.7Q572.2-151.4 588.4-151.4L588.4-151.4Q604.8-151.4 618.7-145.7Q632.6-140 643.1-129.6Q653.6-119.2 659.4-105.2Q665.2-91.2 665.2-74.6Q665.2-58 659.3-44Q653.4-30 643-19.6L643-19.6Q638.2-14.8 632.8-11.2L632.8-11.2L651.2 18L625.8 18L613.6-1.6Q601.8 2.4 588.4 2.4Z"/><path class="h-line h-ink" pathLength="1" d="M588.4-19.2L588.4-19.2Q595.2-19.2 601.4-20.6L601.4-20.6L577-59.6L602.2-59.6L621-30Q624-32.4 626.6-35.2L626.6-35.2Q633.8-42.6 637.8-52.7Q641.8-62.8 641.8-74.6Q641.8-86.4 637.8-96.4Q633.8-106.4 626.6-114Q619.4-121.6 609.7-125.8Q600-130 588.4-130Q576.8-130 567.1-125.8Q557.4-121.6 550.2-114Q543-106.4 539.1-96.4Q535.2-86.4 535.2-74.6Q535.2-62.8 539.1-52.7Q543-42.6 550.2-35.1Q557.4-27.6 567.2-23.4Q577-19.2 588.4-19.2Z"/></g></g><g class="h-fill" style="--i:5"><path class="h-solid" transform="translate(68.6 241.0)" d="M588.4 2.4L588.4 2.4Q572.2 2.4 558.3-3.4Q544.4-9.2 533.9-19.6Q523.4-30 517.5-44Q511.6-58 511.6-74.6Q511.6-91.2 517.5-105.3Q523.4-119.4 533.8-129.7Q544.2-140 558.2-145.7Q572.2-151.4 588.4-151.4L588.4-151.4Q604.8-151.4 618.7-145.7Q632.6-140 643.1-129.6Q653.6-119.2 659.4-105.2Q665.2-91.2 665.2-74.6Q665.2-58 659.3-44Q653.4-30 643-19.6L643-19.6Q638.2-14.8 632.8-11.2L632.8-11.2L651.2 18L625.8 18L613.6-1.6Q601.8 2.4 588.4 2.4ZM588.4-19.2L588.4-19.2Q595.2-19.2 601.4-20.6L601.4-20.6L577-59.6L602.2-59.6L621-30Q624-32.4 626.6-35.2L626.6-35.2Q633.8-42.6 637.8-52.7Q641.8-62.8 641.8-74.6Q641.8-86.4 637.8-96.4Q633.8-106.4 626.6-114Q619.4-121.6 609.7-125.8Q600-130 588.4-130Q576.8-130 567.1-125.8Q557.4-121.6 550.2-114Q543-106.4 539.1-96.4Q535.2-86.4 535.2-74.6Q535.2-62.8 539.1-52.7Q543-42.6 550.2-35.1Q557.4-27.6 567.2-23.4Q577-19.2 588.4-19.2Z"/></g></svg>
+  <button class="btn replay" id="replay" type="button">Play again</button>
+</div>
+
+<div class="band">
+  <div class="inner intro">
+    <h1>Loading states drawn like plans</h1>
+    <p class="lead">Each one shows the work a wait stands for: a plan being traced, a layout filling in, layers locking into place. Same clock, same three colors, light and dark.</p>
+  </div>
+</div>
+
+<div class="rail"><div class="inner">
+  <div class="ctl"><span id="l-bg">Backdrop</span><div class="seg" id="backdrop" role="group" aria-labelledby="l-bg">
+    <button type="button" data-v="" aria-pressed="true">Page</button><button type="button" data-v="light" aria-pressed="false">Light</button><button type="button" data-v="dark" aria-pressed="false">Dark</button><button type="button" data-v="brand" aria-pressed="false">Brand</button>
+  </div></div>
+  <div class="ctl"><span id="l-speed">Speed</span><div class="seg" id="speed" role="group" aria-labelledby="l-speed">
+    <button type="button" data-v="3.6s" aria-pressed="false">Slow</button><button type="button" data-v="2.4s" aria-pressed="true">Normal</button><button type="button" data-v="1.5s" aria-pressed="false">Fast</button>
+  </div></div>
+  <div class="ctl"><label for="size">Size</label><input type="range" id="size" min="16" max="200" step="4" value="128"><output id="size-out" for="size">128px</output></div>
+</div></div>
+
+<section class="band"><div class="inner">
+  <h2>Six loaders, picked by the kind of wait</h2>
+  <div class="sheet">
+    <article class="cell">
+      <div class="stage" data-stage><span class="byl byl-draft" role="status" aria-label="Loading"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="b-quiet d-guide" pathLength="1" d="M8 24H112"/><path class="b-quiet d-guide" pathLength="1" d="M96 8V112"/><path class="b-quiet d-guide" pathLength="1" d="M112 96H44"/><path class="b-quiet d-guide" pathLength="1" d="M24 80V8"/><path class="b-ink d-wall" pathLength="1" d="M60 24H96V96H60V60H24V24H60"/><rect class="f-accent d-room" x="69" y="69" width="18" height="18"/></svg></span></div>
+      <div class="about"><h3>Draft</h3><p>Route changes and full-page loads. Guide lines go down, the plan is traced over them, and the page is ready.</p><div class="files"><a href="gif/draft.gif" download>GIF, 15 KB</a><a href="webp/draft.webp" download>WebP, 9 KB</a><a href="dark/draft.webp" download>WebP for dark, 9 KB</a><a href="apng/draft.apng" download>APNG, 24 KB</a></div></div>
+    </article>
+    <article class="cell">
+      <div class="stage" data-stage><span class="byl byl-wireframe" role="status" aria-label="Loading"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="p-wireframe-g"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="p-wireframe-m" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><g class="w-sweep"><rect x="-70" y="-20" width="70" height="160" fill="url(#p-wireframe-g)" transform="skewX(-16)"/></g></mask></defs><g class="w-base"><rect class="b-ink" stroke-width="6" x="15" y="18" width="90" height="84" rx="3"/><path class="b-ink" stroke-width="4" d="M15 37H105"/><path class="b-quiet" stroke-width="3" d="M27 49H57V77H27ZM27 49L57 77M57 49L27 77"/><path class="b-quiet" stroke-width="5" d="M67 51H94M67 63H94M67 75H84"/><rect class="f-accent" x="26" y="85" width="24" height="8"/></g><g class="w-lit" mask="url(#p-wireframe-m)"><rect class="b-ink" stroke-width="6" x="15" y="18" width="90" height="84" rx="3"/><path class="b-ink" stroke-width="4" d="M15 37H105"/><path class="b-quiet" stroke-width="3" d="M27 49H57V77H27ZM27 49L57 77M57 49L27 77"/><path class="b-quiet" stroke-width="5" d="M67 51H94M67 63H94M67 75H84"/><rect class="f-accent" x="26" y="85" width="24" height="8"/></g></svg></span></div>
+      <div class="about"><h3>Wireframe</h3><p>Placeholder while a card, a table or a dashboard panel is still fetching. The layout is already there.</p><div class="files"><a href="gif/wireframe.gif" download>GIF, 101 KB</a><a href="webp/wireframe.webp" download>WebP, 226 KB</a><a href="dark/wireframe.webp" download>WebP for dark, 246 KB</a><a href="apng/wireframe.apng" download>APNG, 300 KB</a></div></div>
+    </article>
+    <article class="cell">
+      <div class="stage" data-stage><span class="byl byl-survey" role="status" aria-label="Loading"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="p-survey-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--byl-accent)" stop-opacity="0"/><stop offset="1" stop-color="var(--byl-accent)" stop-opacity=".34"/></linearGradient></defs><circle class="f-quiet s-dot" cx="24" cy="24" r="3"/><circle class="f-quiet s-dot" cx="48" cy="24" r="3"/><circle class="f-quiet s-dot" cx="72" cy="24" r="3"/><circle class="f-quiet s-dot" cx="96" cy="24" r="3"/><circle class="f-quiet s-dot" cx="24" cy="48" r="3"/><circle class="f-quiet s-dot" cx="48" cy="48" r="3"/><circle class="f-quiet s-dot" cx="72" cy="48" r="3"/><circle class="f-quiet s-dot" cx="96" cy="48" r="3"/><circle class="f-quiet s-dot" cx="24" cy="72" r="3"/><circle class="f-quiet s-dot" cx="48" cy="72" r="3"/><circle class="f-quiet s-dot" cx="72" cy="72" r="3"/><circle class="f-quiet s-dot" cx="96" cy="72" r="3"/><circle class="f-quiet s-dot" cx="24" cy="96" r="3"/><circle class="f-quiet s-dot" cx="48" cy="96" r="3"/><circle class="f-quiet s-dot" cx="72" cy="96" r="3"/><circle class="f-quiet s-dot" cx="96" cy="96" r="3"/><path class="b-ink s-edge s-edge-1" pathLength="1" d="M24 24H72V48"/><path class="b-ink s-edge s-edge-2" pathLength="1" d="M72 48V72H96"/><path class="b-ink s-edge s-edge-3" pathLength="1" d="M72 72H48V96"/><rect class="f-accent s-node s-node-1" x="16" y="16" width="16" height="16"/><rect class="f-accent s-node s-node-2" x="64" y="40" width="16" height="16"/><rect class="f-accent s-node s-node-3" x="88" y="64" width="16" height="16"/><rect class="f-accent s-node s-node-4" x="40" y="88" width="16" height="16"/><g class="s-line"><rect x="8" y="-20" width="104" height="20" fill="url(#p-survey-g)"/><rect class="f-accent" x="8" y="-1.5" width="104" height="3"/></g></svg></span></div>
+      <div class="about"><h3>Survey</h3><p>Longer jobs that work through something: analyzing a product idea, building a roadmap, exporting a PDF.</p><div class="files"><a href="gif/survey.gif" download>GIF, 59 KB</a><a href="webp/survey.webp" download>WebP, 64 KB</a><a href="dark/survey.webp" download>WebP for dark, 65 KB</a><a href="apng/survey.apng" download>APNG, 92 KB</a></div></div>
+    </article>
+    <article class="cell">
+      <div class="stage" data-stage><span class="byl byl-compass" role="status" aria-label="Loading"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="b-quiet c-track" cx="60" cy="60" r="38"/><path class="b-quiet c-tick" d="M60 4V13M116 60H107M60 116V107M4 60H13M60 53V67M53 60H67"/><g class="c-turn"><path class="b-accent c-arc" d="M60 22A38 38 0 1 0 72.99 95.71"/><rect class="f-ink" x="53" y="15" width="14" height="14"/></g></svg></span></div>
+      <div class="about"><h3>Compass</h3><p>A straight swap for a generic spinner, when the wait has no shape of its own.</p><div class="files"><a href="gif/compass.gif" download>GIF, 106 KB</a><a href="webp/compass.webp" download>WebP, 231 KB</a><a href="dark/compass.webp" download>WebP for dark, 227 KB</a><a href="apng/compass.apng" download>APNG, 398 KB</a></div></div>
+    </article>
+    <article class="cell">
+      <div class="stage" data-stage><span class="byl byl-stack" role="status" aria-label="Loading"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="b-quiet k-site" d="M60 64L102 85L60 106L18 85Z"/><g class="k-layer k-layer-1"><path class="f-ink" d="M60 57L102 78V85L60 106L18 85V78Z"/><path class="k-shade" d="M18 78L60 99V106L18 85Z"/><path class="k-shade-deep" d="M102 78L60 99V106L102 85Z"/></g><g class="k-layer k-layer-2"><path class="f-quiet" d="M60 37L102 58V65L60 86L18 65V58Z"/><path class="k-shade" d="M18 58L60 79V86L18 65Z"/><path class="k-shade-deep" d="M102 58L60 79V86L102 65Z"/></g><g class="k-layer k-layer-3"><path class="f-accent" d="M60 17L102 38V45L60 66L18 45V38Z"/><path class="k-shade" d="M18 38L60 59V66L18 45Z"/><path class="k-shade-deep" d="M102 38L60 59V66L102 45Z"/></g></svg></span></div>
+      <div class="about"><h3>Stack</h3><p>Waits that end in something new: a roadmap generated, a proposal assembled, an architecture recommended.</p><div class="files"><a href="gif/stack.gif" download>GIF, 52 KB</a><a href="webp/stack.webp" download>WebP, 66 KB</a><a href="dark/stack.webp" download>WebP for dark, 69 KB</a><a href="apng/stack.apng" download>APNG, 127 KB</a></div></div>
+    </article>
+    <article class="cell">
+      <div class="stage" data-stage><span class="byl byl-node" role="status" aria-label="Loading"><svg viewBox="0 0 120 120" aria-hidden="true"><rect class="b-accent n-ring n-ring-1" x="43" y="43" width="34" height="34"/><rect class="b-ink n-ring n-ring-2" x="43" y="43" width="34" height="34"/><rect class="f-accent n-core" x="43" y="43" width="34" height="34"/></svg></span></div>
+      <div class="about"><h3>Node</h3><p>Buttons, table cells and toolbars. The smallest unit of a system, for the smallest waits.</p><div class="files"><a href="gif/node.gif" download>GIF, 63 KB</a><a href="webp/node.webp" download>WebP, 11 KB</a><a href="dark/node.webp" download>WebP for dark, 11 KB</a><a href="apng/node.apng" download>APNG, 38 KB</a></div></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band tint"><div class="inner">
+  <h2>In the product</h2>
+  <p class="lead">Sample screens at the sizes these are meant for.</p>
+  <div class="uses">
+    <div class="mock wide"><span style="width:132px;height:132px" class="byl byl-stack" role="status" aria-label="Loading"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="b-quiet k-site" d="M60 64L102 85L60 106L18 85Z"/><g class="k-layer k-layer-1"><path class="f-ink" d="M60 57L102 78V85L60 106L18 85V78Z"/><path class="k-shade" d="M18 78L60 99V106L18 85Z"/><path class="k-shade-deep" d="M102 78L60 99V106L102 85Z"/></g><g class="k-layer k-layer-2"><path class="f-quiet" d="M60 37L102 58V65L60 86L18 65V58Z"/><path class="k-shade" d="M18 58L60 79V86L18 65Z"/><path class="k-shade-deep" d="M102 58L60 79V86L102 65Z"/></g><g class="k-layer k-layer-3"><path class="f-accent" d="M60 17L102 38V45L60 66L18 45V38Z"/><path class="k-shade" d="M18 38L60 59V66L18 45Z"/><path class="k-shade-deep" d="M102 38L60 59V66L102 45Z"/></g></svg></span><h3>Building your roadmap</h3><p class="note">Turning your answers into phases, risks and a suggested team.</p></div>
+    <div class="mock row"><span style="width:92px;height:92px" class="byl byl-wireframe" role="status" aria-label="Loading"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="u2-g"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="u2-m" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><g class="w-sweep"><rect x="-70" y="-20" width="70" height="160" fill="url(#u2-g)" transform="skewX(-16)"/></g></mask></defs><g class="w-base"><rect class="b-ink" stroke-width="6" x="15" y="18" width="90" height="84" rx="3"/><path class="b-ink" stroke-width="4" d="M15 37H105"/><path class="b-quiet" stroke-width="3" d="M27 49H57V77H27ZM27 49L57 77M57 49L27 77"/><path class="b-quiet" stroke-width="5" d="M67 51H94M67 63H94M67 75H84"/><rect class="f-accent" x="26" y="85" width="24" height="8"/></g><g class="w-lit" mask="url(#u2-m)"><rect class="b-ink" stroke-width="6" x="15" y="18" width="90" height="84" rx="3"/><path class="b-ink" stroke-width="4" d="M15 37H105"/><path class="b-quiet" stroke-width="3" d="M27 49H57V77H27ZM27 49L57 77M57 49L27 77"/><path class="b-quiet" stroke-width="5" d="M67 51H94M67 63H94M67 75H84"/><rect class="f-accent" x="26" y="85" width="24" height="8"/></g></svg></span><div><h3>Loading case studies</h3><p class="note">Stands in for the card until it arrives.</p></div></div>
+    <div class="mock row"><span class="primary"><span style="width:24px;height:24px" class="byl byl-node" role="status" aria-label="Loading"><svg viewBox="0 0 120 120" aria-hidden="true"><rect class="b-accent n-ring n-ring-1" x="43" y="43" width="34" height="34"/><rect class="b-ink n-ring n-ring-2" x="43" y="43" width="34" height="34"/><rect class="f-accent n-core" x="43" y="43" width="34" height="34"/></svg></span>Exporting PDF</span><p class="note">Node still reads at 24px, inside a button.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="inner">
+  <h2>Rules that keep them one family</h2>
+  <div class="rules"><div><h3>One clock</h3><p>Every loader runs a <code>2.4s</code> cycle, so two on one screen stay in step. Use <code>1.5s</code> inside a button and <code>3.6s</code> for a full-page wait.</p></div><div><h3>Calm, never bouncy</h3><p>Pieces ease in and stop. Nothing overshoots, wobbles or spins for show, and only Compass turns.</p></div><div><h3>Show the shape of what's coming</h3><p>If the layout is known, use Wireframe or a skeleton. Keep Compass for waits that have no shape of their own.</p></div><div><h3>Still works with motion off</h3><p>When someone has asked for reduced motion, each loader rests in its finished state: the plan stays drawn, the layers stay stacked.</p></div></div>
+</div></section>
+
+<section class="band tint"><div class="inner">
+  <h2>Using them</h2>
+  <p class="lead">No dependencies. The React component carries its own styles.</p>
+  <div class="code"><header><h3>React</h3><button class="btn" type="button" data-copy="c0">Copy</button></header><pre id="c0"><code>import { ByldLoader } from "./ByldLoader";
+
+&lt;ByldLoader variant="draft" label="Loading page" />
+&lt;ByldLoader variant="node" size={20} duration="1.5s" label="Exporting" /></code></pre></div><div class="code"><header><h3>Plain HTML</h3><button class="btn" type="button" data-copy="c1">Copy</button></header><pre id="c1"><code>&lt;link rel="stylesheet" href="byldiq-loader.css">
+
+&lt;!-- copy the markup for each loader from byldiq-loader.html -->
+&lt;span class="byl byl-compass" role="status" aria-label="Loading">…&lt;/span>
+
+&lt;!-- email, slides, anywhere that only takes a picture -->
+&lt;img src="gif/compass.gif" width="96" height="96" alt="Loading"></code></pre></div><div class="code"><header><h3>Other surfaces</h3><button class="btn" type="button" data-copy="c2">Copy</button></header><pre id="c2"><code>/* On the website, dark mode already works: colors come from its tokens.
+   On any other surface, set three properties. */
+.on-brand .byl {
+  --byl-ink: #ffffff;
+  --byl-accent: #0b0b10;
+  --byl-quiet: #c3c9ff;
+}</code></pre></div>
+</div></section>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const stages = document.querySelectorAll("[data-stage]");
+  const loaders = document.querySelectorAll("[data-stage] .byl");
+
+  const segment = (id, apply) => {
+    const group = $(id);
+    group.addEventListener("click", (e) => {
+      const button = e.target.closest("button");
+      if (!button) return;
+      for (const b of group.children) b.setAttribute("aria-pressed", String(b === button));
+      apply(button.dataset.v);
+    });
+  };
+  segment("backdrop", (v) => stages.forEach((s) => { s.className = "stage " + v; }));
+  segment("speed", (v) => loaders.forEach((l) => l.style.setProperty("--byl-dur", v)));
+
+  const size = $("size");
+  const resize = () => {
+    $("size-out").textContent = size.value + "px";
+    loaders.forEach((l) => { l.style.width = l.style.height = size.value + "px"; });
+  };
+  size.addEventListener("input", resize);
+  resize();
+
+  const hero = $("hero");
+  const play = () => { hero.classList.remove("play"); void hero.offsetWidth; hero.classList.add("play"); };
+  $("replay").addEventListener("click", play);
+  play();
+
+  document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = "Copied"; }
+    catch { b.textContent = "Select the text to copy"; }
+    setTimeout(() => { b.textContent = "Copy"; }, 1800);
+  }));
+}
+</script>
+</body>
+</html>

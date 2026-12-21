@@ -1,0 +1,499 @@
+/* Byld IQ loading states
+   Six loaders drawn in the brand's blueprint language. Keyframes only: no
+   reset, no dependencies. Colors come from the site's design tokens when they
+   exist (so dark mode needs nothing extra) and fall back to the same values
+   anywhere else. Override --byl-ink / --byl-accent / --byl-quiet per surface. */
+
+.byl {
+  --byl-ink: var(--color-foreground, #0b0b10);
+  --byl-accent: var(--color-accent, #4d5bff);
+  --byl-quiet: var(--color-muted, #8f909c);
+  --byl-dur: 2.4s;
+  --byl-settle: cubic-bezier(0, 0, 0.2, 1);
+  --byl-draw: cubic-bezier(0.4, 0, 0.2, 1);
+
+  display: inline-block;
+  width: 96px;
+  height: 96px;
+  line-height: 0;
+}
+
+.byl svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.byl svg * {
+  transform-box: view-box;
+}
+
+.byl .b-ink {
+  fill: none;
+  stroke: var(--byl-ink);
+}
+.byl .b-accent {
+  fill: none;
+  stroke: var(--byl-accent);
+}
+.byl .b-quiet {
+  fill: none;
+  stroke: var(--byl-quiet);
+}
+.byl .f-ink {
+  fill: var(--byl-ink);
+}
+.byl .f-accent {
+  fill: var(--byl-accent);
+}
+.byl .f-quiet {
+  fill: var(--byl-quiet);
+}
+
+.byl [pathLength] {
+  stroke-dasharray: 1 2;
+}
+
+/* draft: the plan draws itself ------------------------------------------- */
+
+.byl-draft .d-guide {
+  stroke-width: 2;
+  opacity: 0.55;
+  animation: byl-guide var(--byl-dur) var(--byl-draw) infinite;
+}
+.byl-draft .d-wall {
+  stroke-width: 7;
+  animation: byl-wall var(--byl-dur) var(--byl-draw) infinite;
+}
+.byl-draft .d-room {
+  transform-origin: 78px 78px;
+  animation: byl-room var(--byl-dur) var(--byl-settle) infinite;
+}
+
+@keyframes byl-guide {
+  0%,
+  100% {
+    stroke-dashoffset: 0.55;
+  }
+  18%,
+  82% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes byl-wall {
+  0%,
+  8% {
+    stroke-dashoffset: 1.01;
+  }
+  48%,
+  74% {
+    stroke-dashoffset: 0;
+  }
+  98%,
+  100% {
+    stroke-dashoffset: -1.01;
+  }
+}
+@keyframes byl-room {
+  0%,
+  46% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  58%,
+  76% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  88%,
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* wireframe: skeleton placeholder ---------------------------------------- */
+
+.byl-wireframe .w-base {
+  opacity: 0.26;
+}
+.byl-wireframe .w-sweep {
+  animation: byl-sweep var(--byl-dur) linear infinite;
+}
+
+@keyframes byl-sweep {
+  0% {
+    transform: translateX(-10px);
+  }
+  100% {
+    transform: translateX(210px);
+  }
+}
+
+/* survey: read row by row ------------------------------------------------ */
+
+.byl-survey .s-dot {
+  opacity: 0.55;
+}
+.byl-survey .s-line {
+  animation: byl-survey-line var(--byl-dur) linear infinite;
+}
+.byl-survey .s-edge {
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.byl-survey .s-edge-1 {
+  animation: byl-edge-1 var(--byl-dur) linear infinite;
+}
+.byl-survey .s-edge-2 {
+  animation: byl-edge-2 var(--byl-dur) linear infinite;
+}
+.byl-survey .s-edge-3 {
+  animation: byl-edge-3 var(--byl-dur) linear infinite;
+}
+.byl-survey .s-node {
+  animation: var(--byl-dur) var(--byl-settle) infinite;
+}
+.byl-survey .s-node-1 {
+  transform-origin: 24px 24px;
+  animation-name: byl-node-1;
+}
+.byl-survey .s-node-2 {
+  transform-origin: 72px 48px;
+  animation-name: byl-node-2;
+}
+.byl-survey .s-node-3 {
+  transform-origin: 96px 72px;
+  animation-name: byl-node-3;
+}
+.byl-survey .s-node-4 {
+  transform-origin: 48px 96px;
+  animation-name: byl-node-4;
+}
+
+@keyframes byl-survey-line {
+  0% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  5%,
+  68% {
+    opacity: 1;
+  }
+  72%,
+  100% {
+    transform: translateY(108px);
+    opacity: 0;
+  }
+}
+@keyframes byl-edge-1 {
+  0%,
+  9% {
+    stroke-dashoffset: 1.01;
+    opacity: 1;
+  }
+  27%,
+  88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  97%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes byl-edge-2 {
+  0%,
+  27% {
+    stroke-dashoffset: 1.01;
+    opacity: 1;
+  }
+  45%,
+  88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  97%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes byl-edge-3 {
+  0%,
+  45% {
+    stroke-dashoffset: 1.01;
+    opacity: 1;
+  }
+  63%,
+  88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  97%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes byl-node-1 {
+  0%,
+  8% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  15%,
+  88% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  97%,
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@keyframes byl-node-2 {
+  0%,
+  26% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  33%,
+  88% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  97%,
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@keyframes byl-node-3 {
+  0%,
+  44% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  51%,
+  88% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  97%,
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@keyframes byl-node-4 {
+  0%,
+  62% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  69%,
+  88% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  97%,
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* compass: a straight swap for a generic spinner ------------------------- */
+
+.byl-compass .c-track {
+  stroke-width: 8;
+  opacity: 0.24;
+}
+.byl-compass .c-tick {
+  stroke-width: 4;
+}
+.byl-compass .c-arc {
+  stroke-width: 8;
+}
+.byl-compass .c-turn {
+  transform-origin: 60px 60px;
+  animation: byl-turn var(--byl-dur) linear infinite;
+}
+
+@keyframes byl-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* stack: layers lock into place ------------------------------------------ */
+
+.byl-stack .k-site {
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  opacity: 0.6;
+}
+.byl-stack .k-layer {
+  animation: var(--byl-dur) var(--byl-settle) infinite;
+}
+.byl-stack .k-layer-1 {
+  animation-name: byl-layer-1;
+}
+.byl-stack .k-layer-2 {
+  animation-name: byl-layer-2;
+}
+.byl-stack .k-layer-3 {
+  animation-name: byl-layer-3;
+}
+.byl-stack .k-shade {
+  fill: #000;
+  opacity: 0.16;
+}
+.byl-stack .k-shade-deep {
+  fill: #000;
+  opacity: 0.32;
+}
+
+@keyframes byl-layer-1 {
+  0% {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
+  20%,
+  80% {
+    transform: none;
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+@keyframes byl-layer-2 {
+  0%,
+  14% {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
+  34%,
+  80% {
+    transform: none;
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+@keyframes byl-layer-3 {
+  0%,
+  28% {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
+  48%,
+  80% {
+    transform: none;
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+/* node: legible down to 16px --------------------------------------------- */
+
+.byl-node .n-core {
+  transform-origin: 60px 60px;
+  animation: byl-core var(--byl-dur) var(--byl-draw) infinite;
+}
+.byl-node .n-ring {
+  stroke-width: 4;
+  transform-origin: 60px 60px;
+}
+.byl-node .n-ring-1 {
+  animation: byl-ring-1 var(--byl-dur) linear infinite;
+}
+.byl-node .n-ring-2 {
+  animation: byl-ring-2 var(--byl-dur) linear infinite;
+}
+
+@keyframes byl-core {
+  0%,
+  50%,
+  100% {
+    transform: scale(1);
+  }
+  12%,
+  62% {
+    transform: scale(1.12);
+  }
+}
+@keyframes byl-ring-1 {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+  }
+  72%,
+  100% {
+    transform: scale(2.7);
+    opacity: 0;
+  }
+}
+@keyframes byl-ring-2 {
+  0%,
+  22% {
+    transform: scale(2.7);
+    opacity: 0;
+  }
+  22.01%,
+  50% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  50.01% {
+    transform: scale(1);
+    opacity: 0.4;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.35, 1);
+  }
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+/* reduced motion: every loader rests in a finished, readable state -------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .byl * {
+    animation: none !important;
+  }
+  .byl-wireframe .w-base {
+    opacity: 1;
+  }
+  .byl-wireframe .w-lit {
+    display: none;
+  }
+  .byl-survey .s-line {
+    opacity: 0;
+  }
+  .byl-compass .c-turn {
+    transform: rotate(-35deg);
+  }
+  .byl-node .n-ring-1 {
+    transform: scale(1.6);
+    opacity: 0.35;
+  }
+  .byl-node .n-ring-2 {
+    transform: scale(2.2);
+    opacity: 0.2;
+  }
+}
