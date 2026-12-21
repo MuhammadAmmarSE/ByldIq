@@ -13,9 +13,20 @@
   --byl-draw: cubic-bezier(0.4, 0, 0.2, 1);
 
   display: inline-block;
+  position: relative;
   width: 96px;
   height: 96px;
   line-height: 0;
+}
+
+/* What screen readers announce. A live region reads out its text, not its label. */
+.byl .byl-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .byl svg {
@@ -334,7 +345,7 @@
 .byl-stack .k-site {
   stroke-width: 2;
   stroke-dasharray: 5 4;
-  opacity: 0.6;
+  animation: byl-site var(--byl-dur) linear infinite;
 }
 .byl-stack .k-layer {
   animation: var(--byl-dur) var(--byl-settle) infinite;
@@ -357,6 +368,17 @@
   opacity: 0.32;
 }
 
+/* The empty site shows until the first layer covers it. */
+@keyframes byl-site {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  14%,
+  84% {
+    opacity: 0;
+  }
+}
 @keyframes byl-layer-1 {
   0% {
     transform: translateY(-24px);
@@ -475,6 +497,9 @@
 @media (prefers-reduced-motion: reduce) {
   .byl * {
     animation: none !important;
+  }
+  .byl-stack .k-site {
+    opacity: 0;
   }
   .byl-wireframe .w-base {
     opacity: 1;

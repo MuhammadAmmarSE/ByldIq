@@ -12,7 +12,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Plays the full first-time sequence: background, logo assembly, wordmark, tagline, then dissolves after ~3s. */
+/** Plays the full first-time sequence: guide lines, the name traced, the name filled in, tagline, then dissolves after ~3s. */
 export const FirstVisit: Story = {
   args: { initialHasSeenIntro: false },
 };

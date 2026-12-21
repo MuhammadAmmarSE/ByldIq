@@ -47,15 +47,19 @@ export function ByldLoader({
       </style>
       <span
         role="status"
-        aria-label={label}
         className={["byl", \`byl-\${variant}\`, className].filter(Boolean).join(" ")}
         style={
           { width: size, height: size, ...(duration && { "--byl-dur": duration }), ...style } as CSSProperties
         }
-        // Static markup from the build, never user input.
-        dangerouslySetInnerHTML={{ __html: LOADERS[variant].replaceAll("ID-", \`\${uid}-\`) }}
         {...rest}
-      />
+      >
+        <span
+          aria-hidden="true"
+          // Static markup from the build, never user input.
+          dangerouslySetInnerHTML={{ __html: LOADERS[variant].replaceAll("ID-", \`\${uid}-\`) }}
+        />
+        <span className="byl-label">{label}</span>
+      </span>
     </>
   );
 }

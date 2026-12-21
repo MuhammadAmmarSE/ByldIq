@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 
 import { HERO_CSS } from "./hero.mjs";
-import { markupFor } from "./loaders.mjs";
+import { sampleOf } from "./loaders.mjs";
 
 const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const kb = (bytes) => `${Math.max(1, Math.round(bytes / 1024))} KB`;
@@ -19,7 +19,7 @@ const SNIPPETS = [
     `<link rel="stylesheet" href="byldiq-loader.css">
 
 <!-- copy the markup for each loader from byldiq-loader.html -->
-<span class="byl byl-compass" role="status" aria-label="Loading">…</span>
+<span class="byl byl-compass" role="status">… <span class="byl-label">Loading</span></span>
 
 <!-- email, slides, anywhere that only takes a picture -->
 <img src="gif/compass.gif" width="96" height="96" alt="Loading">`,
@@ -58,13 +58,13 @@ const RULES = [
 export async function page({ loaders, css, heroArt, sizes, standalone }) {
   const byId = Object.fromEntries(loaders.map((l) => [l.id, l]));
   const at = (id, size, uid) =>
-    markupFor(byId[id], uid).replace(
+    sampleOf(byId[id], uid).replace(
       'class="byl',
       `style="width:${size}px;height:${size}px" class="byl`,
     );
   const cell = (l) => `
     <article class="cell">
-      <div class="stage" data-stage>${markupFor(l, `p-${l.id}`)}</div>
+      <div class="stage" data-stage>${sampleOf(l, `p-${l.id}`)}</div>
       <div class="about"><h3>${l.title}</h3><p>${l.use}</p>${
         standalone
           ? `<div class="files"><a href="gif/${l.id}.gif" download>GIF, ${kb(sizes[l.id].gif)}</a><a href="webp/${l.id}.webp" download>WebP, ${kb(sizes[l.id].webp)}</a><a href="dark/${l.id}.webp" download>WebP for dark, ${kb(sizes[l.id].dark)}</a><a href="apng/${l.id}.apng" download>APNG, ${kb(sizes[l.id].apng)}</a></div>`
@@ -91,6 +91,7 @@ ${await readFile(new URL("./page.css", import.meta.url), "utf8")}</style>
 </head>
 <body>
 
+<main>
 <div class="hero band" id="hero">
   ${heroArt}
   <button class="btn replay" id="replay" type="button">Play again</button>
@@ -147,8 +148,10 @@ ${
 <section class="band tint"><div class="inner">
   <h2>Using them</h2>
   <p class="lead">No dependencies. The React component carries its own styles.</p>
-  ${SNIPPETS.map(([t, c], i) => `<div class="code"><header><h3>${t}</h3><button class="btn" type="button" data-copy="c${i}">Copy</button></header><pre id="c${i}"><code>${escape(c)}</code></pre></div>`).join("")}
+  ${SNIPPETS.map(([t, c], i) => `<div class="code"><header><h3>${t}</h3><button class="btn" type="button" data-copy="c${i}">Copy</button></header><pre id="c${i}" tabindex="0" role="region" aria-label="${t} code"><code>${escape(c)}</code></pre></div>`).join("")}
 </div></section>
+
+</main>
 
 <script>
 {

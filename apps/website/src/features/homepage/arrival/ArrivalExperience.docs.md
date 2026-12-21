@@ -1,8 +1,8 @@
 # ArrivalExperience
 
 The homepage's entrance sequence (CLAUDE.md Part 9): a fixed, full-viewport
-overlay that assembles an abstract geometric mark, reveals the "Byld IQ"
-wordmark and tagline, then dissolves to reveal the real page underneath —
+overlay that draws "Byld IQ" like a blueprint (guide lines, traced outline,
+solid fill), reveals the tagline, then dissolves to reveal the real page underneath —
 including the navbar, which is already mounted, so it "feels earned" rather
 than appearing separately.
 
@@ -27,6 +27,17 @@ than appearing separately.
 - Don't try to replay it manually from other UI — there's no "watch the
   intro again" affordance in this milestone (see the docs' scope notes on
   the tagline-rotation rule).
+
+## Logo
+
+There is no logo in this sequence, because there is no official logo file in
+`public/brand/` yet and CLAUDE.md Part 28 doesn't allow a stand-in. An earlier
+version showed a hand-drawn "B" that wasn't the real mark; it was removed.
+`NameConstruction` draws the name in the site's heading font instead.
+
+When the official SVG arrives, animate its own paths in that spot. The stage
+names in `useArrivalSequence` (`logo`, then `wordmark`) already fit, and stay as
+they are because analytics reports them in `intro_skipped`.
 
 ## Accessibility
 

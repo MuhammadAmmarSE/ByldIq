@@ -110,4 +110,8 @@ export const svgFor = (loader, uid) =>
   `<svg viewBox="${loader.viewBox ?? "0 0 120 120"}" aria-hidden="true">${loader.body.replaceAll("ID-", `${uid}-`)}</svg>`;
 
 export const markupFor = (loader, uid) =>
-  `<span class="byl byl-${loader.id}" role="status" aria-label="Loading">${svgFor(loader, uid)}</span>`;
+  `<span class="byl byl-${loader.id}" role="status">${svgFor(loader, uid)}<span class="byl-label">Loading</span></span>`;
+
+/** For showing a loader when nothing is loading, so screen readers skip it. */
+export const sampleOf = (loader, uid) =>
+  `<span class="byl byl-${loader.id}" aria-hidden="true">${svgFor(loader, uid)}</span>`;

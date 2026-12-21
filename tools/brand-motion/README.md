@@ -53,5 +53,7 @@ the repository yet. When there is, save it as
 
 The generator reads the paths from the file and never edits them. Only opacity,
 stroke reveal, light and position move, and every loop rests on the untouched
-logo. It stops with a plain message if the file holds a bitmap, live text, clip
-paths, masks or filters.
+logo. Before building, it compares its copy with your file pixel by pixel and
+stops with a plain message if they differ, so a file it can't copy exactly
+(bitmaps, live text, clip paths, masks, filters, blend modes, patterns) never
+turns into a slightly wrong logo.

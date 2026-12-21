@@ -6,7 +6,6 @@ import { motion } from "motion/react";
 import { useTheme } from "next-themes";
 
 import { Button } from "@/components/Button";
-import { Heading } from "@/components/Heading";
 import { Text } from "@/components/Text";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { fade } from "@/lib/motion-variants";
@@ -18,7 +17,7 @@ import "./analytics";
 
 import { ARRIVAL_STAGES, useArrivalSequence, type ArrivalStage } from "./useArrivalSequence";
 import { BlueprintBackdrop } from "./BlueprintBackdrop";
-import { LogoAssembly } from "./LogoAssembly";
+import { NameConstruction, type NameConstructionStep } from "./NameConstruction";
 import type { ArrivalExperienceProps } from "./ArrivalExperience.types";
 
 export const INTRO_SEEN_COOKIE = "byld_intro_seen";
@@ -29,8 +28,8 @@ function stageIndex(stage: ArrivalStage): number {
 }
 
 /**
- * CLAUDE.md Part 9's full arrival sequence: a fixed overlay that assembles
- * the logo, reveals the wordmark and tagline, then dissolves to reveal the
+ * CLAUDE.md Part 9's full arrival sequence: a fixed overlay that draws the
+ * name like a blueprint, reveals the tagline, then dissolves to reveal the
  * real page (including the navbar, already mounted underneath) — "the
  * navigation feels earned." Returning visitors and `prefers-reduced-motion`
  * skip straight to `complete` and never see the overlay at all.
@@ -89,8 +88,14 @@ export function ArrivalExperience({ initialHasSeenIntro = false }: ArrivalExperi
   if (stage === "complete") return null;
 
   const index = stageIndex(stage);
-  const showLogo = index >= stageIndex("logo");
-  const showWordmark = index >= stageIndex("wordmark");
+  const nameStep: NameConstructionStep =
+    index >= stageIndex("wordmark")
+      ? "solid"
+      : index >= stageIndex("logo")
+        ? "outline"
+        : index >= stageIndex("background")
+          ? "guides"
+          : "empty";
   const showTagline = index >= stageIndex("tagline");
   const dissolving = index >= stageIndex("navigation");
 
@@ -104,20 +109,16 @@ export function ArrivalExperience({ initialHasSeenIntro = false }: ArrivalExperi
     >
       <BlueprintBackdrop />
 
-      <div aria-hidden="true" className="relative flex flex-col items-center gap-6 text-center">
-        <LogoAssembly assembled={showLogo} />
+      <div
+        aria-hidden="true"
+        className="relative flex w-full flex-col items-center px-6 text-center"
+      >
+        <NameConstruction step={nameStep} className="h-auto w-full max-w-lg" />
 
-        {showWordmark && (
-          <motion.div variants={fade} initial="hidden" animate="visible">
-            <Heading variant="h2">Byld IQ</Heading>
-          </motion.div>
-        )}
-
-        {showTagline && (
-          <motion.div variants={fade} initial="hidden" animate="visible">
-            <Text variant="subtitle">{TAGLINE}</Text>
-          </motion.div>
-        )}
+        {/* Always takes up its space, so the name never shifts when it appears. */}
+        <motion.div variants={fade} initial="hidden" animate={showTagline ? "visible" : "hidden"}>
+          <Text variant="subtitle">{TAGLINE}</Text>
+        </motion.div>
       </div>
 
       <Button

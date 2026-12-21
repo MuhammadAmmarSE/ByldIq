@@ -3,8 +3,8 @@
  * fills in. Under two seconds, once (CLAUDE.md Part 6).
  *
  * The name is the outlined text "Byld IQ" in the site's heading font (Plus
- * Jakarta Sans 600, src/name.json), the same way the site's header sets it. It
- * is not an official wordmark. Pass the official files and they are used.
+ * Jakarta Sans 600), from the same file the website's intro uses. It is not an
+ * official wordmark. Pass the official files and they are used.
  */
 import { readFile } from "node:fs/promises";
 
@@ -13,8 +13,8 @@ import { drawMark, outlineOf } from "./logo.mjs";
 const X = 84;
 const TOP = 92;
 
-export async function hero({ mark, wordmark }) {
-  const name = JSON.parse(await readFile(new URL("./name.json", import.meta.url), "utf8"));
+export async function hero({ mark, wordmark, nameFile }) {
+  const name = JSON.parse(await readFile(nameFile, "utf8"));
   const baseline = TOP + name.cap;
   const parts = [];
   const xs = [];

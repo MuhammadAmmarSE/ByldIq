@@ -150,7 +150,7 @@ Three animation patterns cover the entire homepage:
    Re-keyed on `journey` so switching journeys replays the sequence.
 3. **The Arrival Experience's own stage timeline** (`useArrivalSequence`)
    — a bespoke `setTimeout`-driven sequence, not a Motion variant, since
-   it needs to coordinate multiple sequential reveals (logo → wordmark →
+   it needs to coordinate multiple sequential reveals (outline → fill →
    tagline → navigation) against a fixed budget (CLAUDE.md Part 9: under
    2 seconds).
 4. **The Adaptive Hero's background primitives** (`HeroBackdrop`,
