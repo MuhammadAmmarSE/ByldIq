@@ -11,9 +11,8 @@ export interface DecisionCardDefinition {
 
 /**
  * CLAUDE.md Part 19's decision engine: one recommended step, two quieter
- * ones. Every card leads somewhere that works today. There is no booking,
- * email or newsletter card because nothing on the site can receive one
- * yet; add it here once a real address or calendar exists.
+ * ones. Every card leads somewhere that works today. Contacting a person is
+ * a plain link under the cards, so it never competes with the recommendation.
  */
 export const DECISION_CARDS: DecisionCardDefinition[] = [
   {

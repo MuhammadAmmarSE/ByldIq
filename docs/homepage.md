@@ -29,8 +29,9 @@ app/page.tsx                          Server Component — composition root
   product" link passes `?solution=`, so BuildPath doesn't ask again.
 - **Show, don't describe.** Keep the page under about 700 words of markup
   text (`e2e/homepage.spec.ts` checks it). Depth belongs on its own page.
-- **Nothing that can't be delivered.** No booking, newsletter or download
-  until something real receives it.
+- **Nothing that can't be delivered.** No booking, newsletter or download form
+  until something real receives it. "Contact us" under the cards opens
+  `/contact`.
 
 ### What was removed, and where it lives now
 
@@ -231,8 +232,8 @@ but neither has a backend yet... Both say so in their own copy"):
 | What looks real                                      | What it actually is                                                                                                                                                                                       |
 | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Byld AI Companion conversation                       | Keyword-regex intent matching (`engine/intents.ts`) against a fixed response table (`engine/responses.ts`) — **not** a live LLM. "Thinking…" is a fixed `setTimeout` delay, not token streaming.          |
-| Calendar slot picker (solution pages only)           | Says "we'll follow up by email" but never asks for an address and sends nothing. Replace it with a real booking link.                                                                                     |
-| Newsletter signup (Knowledge Center only)            | Says "subscribed" but the address goes nowhere. Connect an email service or remove it.                                                                                                                    |
+| Online booking (`/contact`)                          | A placeholder: asks visitors to email some times. Set `NEXT_PUBLIC_BOOKING_URL` to connect it, see `features/contact/BookingCard.docs.md`.                                                                |
+| Newsletter signup (Knowledge Center only)            | Subscribing opens an email to the inbox. Connect a mailing list service when there is one.                                                                                                                |
 | `/buildpath` and `/knowledge` routes                 | Real, minimal Next.js pages (with real `generateMetadata`/`generateStaticParams`) rather than modals or dead links — but a teaser of the full CLAUDE.md Part 17/18 products, not the products themselves. |
 | The five demos in `#your-path`                       | Working mini-products over local made-up data, labeled as such on the page.                                                                                                                               |
 | Knowledge Center articles, Proof Engine case studies | Local typed data (see "Fictional data," above), not a CMS.                                                                                                                                                |

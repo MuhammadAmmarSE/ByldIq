@@ -103,6 +103,16 @@ describe("SummaryStage", () => {
     expect(await screen.findByText("Summary copied")).toBeInTheDocument();
   });
 
+  it("emails the plan to Byld IQ with the summary filled in", async () => {
+    const user = userEvent.setup();
+    renderStage();
+    await user.click(screen.getByRole("button", { name: "Seed" }));
+
+    const href = screen.getByRole("link", { name: /email this plan to us/i }).getAttribute("href");
+    expect(href).toMatch(/^mailto:support@byldiq\.com\?/);
+    expect(decodeURIComponent(href ?? "")).toContain("Vision: A booking tool for clinics");
+  });
+
   it("shares a link pointing at the encoded plan", async () => {
     const user = userEvent.setup();
     const mockWriteText = vi.fn().mockResolvedValue(undefined);

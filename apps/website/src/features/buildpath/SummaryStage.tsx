@@ -1,6 +1,6 @@
 "use client";
 
-import { Copy, Printer } from "lucide-react";
+import { Copy, Mail, Printer } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo } from "react";
 
@@ -14,6 +14,7 @@ import { useToast } from "@/components/Toast";
 import { useAnalytics } from "@/providers/AnalyticsProvider";
 import { useBuildPathStore } from "@/providers/BuildPathStoreProvider";
 import { cn } from "@/utils/cn";
+import { mailto } from "@/utils/mailto";
 
 import "./analytics";
 
@@ -138,6 +139,17 @@ export function SummaryStage({ className }: SummaryStageProps) {
       </Card>
 
       <div className="flex flex-wrap gap-3">
+        <Button asChild size="sm" onClick={() => analytics.track("buildpath_plan_emailed", {})}>
+          <a
+            href={mailto({
+              subject: "My BuildPath plan",
+              body: formatSummaryText(summary, projectTypes),
+            })}
+          >
+            <Icon icon={Mail} size="sm" />
+            Email this plan to us
+          </a>
+        </Button>
         <Button asChild variant="outline" size="sm">
           <Link
             href="/buildpath/print"

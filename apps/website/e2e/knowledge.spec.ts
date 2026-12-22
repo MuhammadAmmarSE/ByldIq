@@ -449,13 +449,12 @@ test.describe("Reading progress and sharing", () => {
 });
 
 test.describe("Knowledge Center newsletter", () => {
-  test("submitting the newsletter form shows a confirmation", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
+  test("subscribing opens an email to a real inbox", async ({ page }) => {
     await page.goto("/knowledge");
-
-    await page.getByLabel("Email address").fill("founder@example.com");
-    await page.getByRole("button", { name: "Subscribe" }).click();
-    await expect(page.getByText("You're subscribed.")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Subscribe by email" })).toHaveAttribute(
+      "href",
+      /^mailto:support@byldiq\.com\?subject=/,
+    );
   });
 });
 

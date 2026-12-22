@@ -67,9 +67,9 @@ describe("ConversionExperience", () => {
     expect(mockPush).toHaveBeenCalledWith("/work/davinci-sphere");
   });
 
-  it("offers nothing that can't be delivered yet: no booking, no newsletter", () => {
+  it("offers a person to contact, and no form that goes nowhere", () => {
     renderConversionExperience();
-    expect(screen.queryByText(/discovery call|availability/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Contact us" })).toHaveAttribute("href", "/contact");
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   });
 

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { resolveSiteUrl } from "./env";
 
@@ -20,4 +20,29 @@ describe("resolveSiteUrl", () => {
     expect(resolveSiteUrl("http://localhost:3000", "development")).toBe("http://localhost:3000");
     expect(resolveSiteUrl(undefined, "development")).toBeUndefined();
   });
+});
+
+describe("NEXT_PUBLIC_BOOKING_URL", () => {
+  async function load(value: string) {
+    vi.resetModules();
+    vi.stubEnv("NEXT_PUBLIC_BOOKING_URL", value);
+    return (await import("./env")).env.NEXT_PUBLIC_BOOKING_URL;
+  }
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it("treats an empty line as not set, and accepts a real link", async () => {
+    expect(await load("")).toBeUndefined();
+    expect(await load("https://booking.example.com/a")).toBe("https://booking.example.com/a");
+  });
+
+  it.each(["javascript:alert(1)", "http://booking.example.com", "booking.example.com"])(
+    "refuses %s",
+    async (value) => {
+      await expect(load(value)).rejects.toThrow(/NEXT_PUBLIC_BOOKING_URL/);
+    },
+  );
 });

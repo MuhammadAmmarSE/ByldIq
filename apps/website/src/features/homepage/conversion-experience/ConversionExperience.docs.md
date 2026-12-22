@@ -8,10 +8,7 @@ recommended for the visitor's journey, and four common questions.
 
 ## Nothing that can't be delivered
 
-There is no booking, newsletter or download here. Earlier versions had all
-three with nothing behind them: the calendar promised a follow-up email
-without asking for an address, and the newsletter said "subscribed" and
-dropped it. Add a card once a real inbox or calendar exists.
-
-`CalendarPreview` is still in this folder because the solution pages use it.
-It has the same problem.
+"Contact us" under the cards opens `/contact`. It is a plain link so it never
+competes with the recommended card. Earlier versions had a calendar and a
+newsletter form here with nothing behind them; booking now lives on
+`/contact` (see `features/contact/BookingCard.docs.md`).

@@ -1,21 +1,15 @@
 # KnowledgeNewsletterSignup
 
-CLAUDE.md Part 18/22's Knowledge Center newsletter (Milestone 15): "Position it
-around: Engineering insights, Product thinking, Architecture, AI,
-Technology decisions... Avoid making the Knowledge Center feel like a
-lead-generation funnel."
+CLAUDE.md Part 18's Knowledge Center newsletter, at the bottom of
+`/knowledge` through `KnowledgeExplorer`.
 
-## Distinct from the homepage's newsletter
+## Subscribing is an email
 
-`features/homepage/conversion-experience/NewsletterSignup` is generic,
-site-wide copy. This component is scoped specifically to the Knowledge
-Center's own content — its own copy, its own `knowledge_newsletter_signup`
-analytics event — placed at the bottom of `/knowledge` via
-`KnowledgeExplorer`.
+No mailing list service is connected, so the button opens an email to
+`siteConfig.contactEmail` asking to be added. Earlier versions had a form
+that said "subscribed" and discarded the address. When a service exists,
+replace the link with a form that sends to it, and only show success after
+the service confirms.
 
-## Honest scope
-
-A stub signup with no real email backend, the same honest scope the
-homepage version documents — submitting transitions to a genuine success
-state (it's not a dead button), but doesn't send the address anywhere
-yet.
+`knowledge_newsletter_signup` fires when the email is opened, so it counts
+intent, not subscribers.

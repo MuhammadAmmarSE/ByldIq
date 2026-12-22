@@ -56,7 +56,7 @@ declare module "@/types/analytics" {
     learning_path_step_selected: { pathSlug: string; articleSlug: string };
     /** Fires once when every article in a learning path is marked complete. */
     learning_path_completed: { pathSlug: string };
-    /** Subscribing via the Knowledge Center's own newsletter signup. */
+    /** Opening the subscribe email from the Knowledge Center's newsletter card. */
     knowledge_newsletter_signup: Record<string, never>;
   }
 }

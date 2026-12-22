@@ -2,7 +2,9 @@ import Link from "next/link";
 
 import { Container } from "@/components/Container";
 import { Icon } from "@/components/Icon";
+import { siteConfig } from "@/config/site";
 import { cn } from "@/utils/cn";
+import { mailto } from "@/utils/mailto";
 
 import type { FooterProps } from "./Footer.types";
 
@@ -20,6 +22,12 @@ export function Footer({ columns = [], socialLinks = [], newsletter, className }
             <p className="text-muted mt-2 text-sm">
               Engineering intelligent products that create measurable business value.
             </p>
+            <a
+              href={mailto()}
+              className="text-foreground hover:text-accent mt-3 inline-block text-sm underline underline-offset-4"
+            >
+              {siteConfig.contactEmail}
+            </a>
           </div>
 
           {columns.length > 0 && (

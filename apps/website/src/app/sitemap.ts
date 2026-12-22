@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/buildpath",
     "/about",
+    "/contact",
     "/work",
     DAVINCI_SPHERE.path,
     ...CASE_STUDIES.map(({ slug }) => `/work/${slug}`),

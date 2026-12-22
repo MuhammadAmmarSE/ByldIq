@@ -239,14 +239,10 @@ Seven phases closed the gaps that were real:
    plus reply are read from the actual `GREETINGS`/`RESPONSES` data the
    floating companion itself uses. `IndustryDetail` also gained page-context
    awareness (see "State," above).
-7. **Final CTA audit.** `SolutionFinalCta` gained a "Book Discovery"
-   button (reusing the homepage Conversion Experience's real
-   `CalendarPreview`) alongside the existing BuildPath and Talk to Byld
-   paths. The spec's fourth path, "Contact Sales," was deliberately not
-   added — CLAUDE.md Part 16 states Byld AI is explicitly not a sales
-   channel, and "Book Discovery" already is this site's real
-   human-conversation path in that voice; a differently-labeled button to
-   the same outcome would be redundant, not a fourth option.
+7. **Final CTA audit.** `SolutionFinalCta` offers BuildPath, Contact
+   (`/contact`) and Talk to Byld. It first had a "Book Discovery" button
+   with an illustrative calendar; that was removed because it promised an
+   email it had no way to send.
 
 ### A collision this extension surfaced (and how it was fixed)
 

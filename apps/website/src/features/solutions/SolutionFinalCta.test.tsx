@@ -103,18 +103,17 @@ describe("SolutionFinalCta", () => {
     });
   });
 
-  it("reveals the calendar preview after clicking Book Discovery, and tracks it", async () => {
+  it("links to the contact page, and tracks the click", async () => {
     const user = userEvent.setup();
     renderCta();
 
-    expect(screen.queryByText(/discovery call — 30 minutes/i)).not.toBeInTheDocument();
+    const link = screen.getByRole("link", { name: "Contact us" });
+    expect(link).toHaveAttribute("href", "/contact");
 
-    await user.click(screen.getByRole("button", { name: "Book Discovery" }));
-
-    expect(screen.getByText(/discovery call — 30 minutes/i)).toBeInTheDocument();
+    await user.click(link);
     expect(mockTrack).toHaveBeenCalledWith("solution_cta_selected", {
       slug: solution.slug,
-      cta: "final-discovery",
+      cta: "final-contact",
     });
   });
 });

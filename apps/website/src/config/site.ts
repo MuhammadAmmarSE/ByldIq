@@ -6,6 +6,9 @@ export const siteConfig = {
   description:
     "Byld IQ is a product engineering company. We design and build web, mobile and AI products for startups and enterprises.",
   url: env.NEXT_PUBLIC_SITE_URL,
+  contactEmail: "support@byldiq.com",
+  /** Unset until a booking page exists; `BookingCard` shows its placeholder. */
+  bookingUrl: env.NEXT_PUBLIC_BOOKING_URL,
   locale: "en-US",
   defaultTheme: "system",
 } as const;
@@ -13,9 +16,9 @@ export const siteConfig = {
 /**
  * Static top-level nav entries with no dropdown — only routes that exist
  * today (CLAUDE.md Part 8: "No page should ever become a dead end").
- * CLAUDE.md Part 8's full nav also names Process and Contact, but those
- * pages don't exist yet — adding them now would just be dead links. About
- * joined this list in Milestone 13. The Solutions, Work, Technology, and
+ * CLAUDE.md Part 8's full nav also names Process, but that page doesn't
+ * exist yet — adding it now would just be a dead link. About joined this
+ * list in Milestone 13. The Solutions, Work, Technology, and
  * Knowledge entries (all dropdowns) are assembled separately in
  * `app/layout.tsx`, which can reach their respective feature data — this
  * file stays feature-free per CLAUDE.md Part 27's dependency direction
@@ -25,6 +28,7 @@ export const siteConfig = {
 export const primaryNav: NavItem[] = [
   { label: "About", href: "/about" },
   { label: "BuildPath", href: "/buildpath" },
+  { label: "Contact", href: "/contact" },
 ];
 
 /**

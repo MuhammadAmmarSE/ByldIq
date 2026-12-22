@@ -15,24 +15,14 @@ describe("KnowledgeNewsletterSignup", () => {
     mockTrack.mockClear();
   });
 
-  it("submits the form and shows a success state, tracking knowledge_newsletter_signup", async () => {
+  it("subscribes through an email to a real inbox, and tracks it", async () => {
     const user = userEvent.setup();
     render(<KnowledgeNewsletterSignup />);
 
-    await user.type(screen.getByLabelText("Email address"), "founder@example.com");
-    await user.click(screen.getByRole("button", { name: "Subscribe" }));
+    const link = screen.getByRole("link", { name: "Subscribe by email" });
+    expect(link.getAttribute("href")).toMatch(/^mailto:support@byldiq\.com\?subject=Subscribe/);
 
-    expect(screen.getByText(/you're subscribed/i)).toBeInTheDocument();
+    await user.click(link);
     expect(mockTrack).toHaveBeenCalledWith("knowledge_newsletter_signup", {});
-  });
-
-  it("does not submit with an empty email", async () => {
-    const user = userEvent.setup();
-    render(<KnowledgeNewsletterSignup />);
-
-    await user.click(screen.getByRole("button", { name: "Subscribe" }));
-
-    expect(screen.queryByText(/you're subscribed/i)).not.toBeInTheDocument();
-    expect(mockTrack).not.toHaveBeenCalled();
   });
 });

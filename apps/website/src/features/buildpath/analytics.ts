@@ -22,6 +22,8 @@ declare module "@/types/analytics" {
     buildpath_pdf_exported: Record<string, never>;
     /** Copying the plain-text summary to the clipboard. */
     buildpath_summary_copied: Record<string, never>;
+    /** Opening an email to Byld IQ with the plan filled in. */
+    buildpath_plan_emailed: Record<string, never>;
     /** Sharing or copying the shareable plan link. */
     buildpath_plan_shared: Record<string, never>;
     /** A feature was added to the board — manually, or accepted from an AI suggestion. */

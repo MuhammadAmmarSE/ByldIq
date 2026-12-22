@@ -38,6 +38,13 @@ describe("organizationJsonLd", () => {
       name: siteConfig.name,
       url: siteConfig.url,
       description: siteConfig.description,
+      email: "support@byldiq.com",
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: "support@byldiq.com",
+        url: `${siteConfig.url}/contact`,
+      },
     });
   });
 });

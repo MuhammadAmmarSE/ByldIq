@@ -2,9 +2,11 @@
 
 CLAUDE.md Milestone 14 §§27-28's Final Plan. Marks the session
 completed (`markCompleted`) the first time it's viewed, then offers
-three genuinely working export paths — each honestly scoped rather than
-over-promised:
+four genuinely working ways to use it, each honestly scoped:
 
+- **Email this plan to us** — opens an email to `siteConfig.contactEmail`
+  with the summary filled in (`utils/mailto.ts` shortens a long one and says
+  so). Nothing is sent until the visitor sends it.
 - **Export as PDF** — opens `/buildpath/print`, a dedicated
   print-optimized view that calls `window.print()`. No PDF-generation
   library; this is the browser's own "Save as PDF" in the print dialog.

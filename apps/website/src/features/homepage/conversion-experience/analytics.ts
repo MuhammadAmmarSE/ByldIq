@@ -2,7 +2,6 @@
 declare module "@/types/analytics" {
   interface AnalyticsEventMap {
     conversion_decision_selected: { decision: string; wasRecommended: boolean };
-    conversion_calendar_slot_selected: { slot: string };
     conversion_faq_expanded: { question: string };
   }
 }

@@ -121,7 +121,15 @@ test.describe("BuildPath", () => {
     );
 
     await page.getByRole("button", { name: /copy summary/i }).click();
-    await expect(page.getByText("Summary copied")).toBeVisible();
+    // Exact, because the screen reader announcement repeats these words.
+    await expect(page.getByText("Summary copied", { exact: true })).toBeVisible();
+
+    // The plan can be emailed, already written out.
+    const email = await page
+      .getByRole("link", { name: "Email this plan to us" })
+      .getAttribute("href");
+    expect(email).toMatch(/^mailto:support@byldiq\.com\?subject=My%20BuildPath%20plan&body=/);
+    expect(decodeURIComponent(email ?? "")).toContain("Online booking calendar");
 
     // Reloading picks the plan back up from where it left off — Save & Resume.
     await page.reload();

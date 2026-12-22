@@ -110,6 +110,7 @@ const footerColumns: FooterColumn[] = [
       { label: "Our work", href: "/work" },
       { label: DAVINCI_SPHERE.name, href: DAVINCI_SPHERE.path },
       { label: "Plan your product", href: "/buildpath" },
+      { label: "Contact", href: "/contact" },
     ],
   },
 ];

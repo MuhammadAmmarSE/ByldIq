@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { Heading } from "@/components/Heading";
+import { Text } from "@/components/Text";
 import { DAVINCI_SPHERE } from "@/features/davinci-sphere";
 import { useAiCompanion } from "@/features/homepage/ai-companion";
 import { useAiCompanionStore } from "@/providers/AiCompanionStoreProvider";
@@ -52,7 +54,18 @@ export function ConversionExperience({ className }: ConversionExperienceProps) {
         What&apos;s your next step?
       </Heading>
 
-      <DecisionCards onSelect={handleSelect} />
+      <div className="space-y-6">
+        <DecisionCards onSelect={handleSelect} />
+        <Text variant="body" className="text-muted text-center">
+          Rather talk to a person?{" "}
+          <Link
+            href="/contact"
+            className="text-foreground hover:text-accent underline underline-offset-4"
+          >
+            Contact us
+          </Link>
+        </Text>
+      </div>
 
       <div className="mx-auto max-w-2xl space-y-3">
         <Heading variant="h4" as="h3">

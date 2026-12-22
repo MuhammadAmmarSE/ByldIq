@@ -365,12 +365,9 @@ directly reachable and will join both once real content exists.
 ## Knowledge Center newsletter (Milestone 15)
 
 `KnowledgeNewsletterSignup`, placed at the bottom of `/knowledge` via
-`KnowledgeExplorer` — a distinct component from the homepage Conversion
-Experience's generic `NewsletterSignup`, with its own scoped copy
-("Engineering insights, not a sales list") and its own
-`knowledge_newsletter_signup` analytics event. A stub signup with no real
-email backend — submitting transitions to a genuine success state, the
-same honest scope the homepage version documents.
+`KnowledgeExplorer`. Subscribing opens an email to the Byld IQ inbox, because
+no mailing list service is connected yet. It fires
+`knowledge_newsletter_signup` when that email is opened.
 
 ## State
 
