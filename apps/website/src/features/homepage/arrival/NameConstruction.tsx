@@ -11,6 +11,8 @@ export type NameConstructionStep = "empty" | "guides" | "outline" | "solid";
 export interface NameConstructionProps {
   /** How far the drawing has got. Each step keeps everything before it in place. */
   step: NameConstructionStep;
+  /** `false` shows the step as already finished, for reduced motion. Read once, on mount. */
+  animated?: boolean;
   className?: string;
 }
 
@@ -67,7 +69,8 @@ const solidVariants: Variants = {
  * Part 28 allows the logo only from an official file in public/brand/, and
  * there isn't one yet. Once there is, animate that file's own paths here.
  */
-export function NameConstruction({ step, className }: NameConstructionProps) {
+export function NameConstruction({ step, animated = true, className }: NameConstructionProps) {
+  const initial = animated ? "hidden" : false;
   const reached = (target: NameConstructionStep) =>
     STEPS.indexOf(step) >= STEPS.indexOf(target) ? "visible" : "hidden";
 
@@ -85,7 +88,7 @@ export function NameConstruction({ step, className }: NameConstructionProps) {
             d={d}
             custom={index}
             variants={guideVariants}
-            initial="hidden"
+            initial={initial}
             animate={reached("guides")}
           />
         ))}
@@ -101,7 +104,7 @@ export function NameConstruction({ step, className }: NameConstructionProps) {
               strokeWidth={3}
               custom={index}
               variants={outlineVariants}
-              initial="hidden"
+              initial={initial}
               animate={reached("outline")}
             />
           ))}
@@ -110,7 +113,7 @@ export function NameConstruction({ step, className }: NameConstructionProps) {
             className="fill-foreground"
             custom={index}
             variants={solidVariants}
-            initial="hidden"
+            initial={initial}
             animate={reached("solid")}
           />
         </g>

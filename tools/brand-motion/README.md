@@ -25,6 +25,10 @@ isn't installed, set `CHROMIUM_PATH` to any Chromium.
 
 `kit/` is generated. Change the sources in `src/` and build again.
 
+The build also writes the website's copy of the component
+(`apps/website/src/components/ByldLoader/`), which the `/brand-motion` page
+shows. Add `--out some/folder` for a trial build that touches neither.
+
 ## The loaders
 
 | Loader    | Use it for                                    |

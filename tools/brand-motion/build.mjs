@@ -15,7 +15,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-import { component } from "./src/component.mjs";
+import * as prettier from "prettier";
+
+import { catalog, component } from "./src/component.mjs";
 import { hero } from "./src/hero.mjs";
 import { LOADERS, markupFor } from "./src/loaders.mjs";
 import { logoLoaders, readMark } from "./src/logo.mjs";
@@ -33,11 +35,14 @@ const { values: args } = parseArgs({
   options: {
     mark: { type: "string" },
     wordmark: { type: "string" },
-    out: { type: "string", default: path.join(here, "kit") },
+    /** Build somewhere else, leaving the kit and the website untouched. */
+    out: { type: "string" },
     /** Also write a version of the page with no file links, for hosting on its own. */
     preview: { type: "string" },
   },
 });
+
+const out = args.out ?? path.join(here, "kit");
 
 function stop(message) {
   console.error(message);
@@ -45,10 +50,10 @@ function stop(message) {
 }
 
 // The build replaces the output folder, so never point it at someone's files.
-if (existsSync(args.out)) {
-  const found = await readdir(args.out);
-  if (found.length && !existsSync(path.join(args.out, KIT_FILE)))
-    stop(`${args.out} already has other files in it. Choose a new or empty folder.`);
+if (existsSync(out)) {
+  const found = await readdir(out);
+  if (found.length && !existsSync(path.join(out, KIT_FILE)))
+    stop(`${out} already has other files in it. Choose a new or empty folder.`);
 }
 if (spawnSync("ffmpeg", ["-version"]).error)
   stop("ffmpeg isn't installed, and the build needs it.");
@@ -75,13 +80,13 @@ const fromLogo = mark ? logoLoaders(mark) : { loaders: [], css: "" };
 const loaders = [...LOADERS, ...fromLogo.loaders];
 const css = `${await readFile(path.join(here, "src/loaders.css"), "utf8")}${fromLogo.css}\n`;
 
-await rm(args.out, { recursive: true, force: true });
-await mkdir(args.out, { recursive: true });
-await renderAll({ repoRoot, outDir: args.out, loaders, css });
+await rm(out, { recursive: true, force: true });
+await mkdir(out, { recursive: true });
+await renderAll({ repoRoot, outDir: out, loaders, css });
 
 const sizes = {};
 for (const { id } of loaders) {
-  const size = async (file) => (await stat(path.join(args.out, file))).size;
+  const size = async (file) => (await stat(path.join(out, file))).size;
   sizes[id] = {
     gif: await size(`gif/${id}.gif`),
     webp: await size(`webp/${id}.webp`),
@@ -95,12 +100,23 @@ const { svg: heroArt } = await hero({
   wordmark,
   nameFile: path.join(website, "src/features/homepage/arrival/name-outline.json"),
 });
-const write = (file, text) => writeText(path.join(args.out, file), text);
+const write = (file, text) => writeText(path.join(out, file), text);
 await write("index.html", await page({ loaders, css, heroArt, sizes, standalone: true }));
 if (args.preview)
   await writeText(args.preview, await page({ loaders, css, heroArt, sizes, standalone: false }));
 await write(KIT_FILE, css);
-await write("code/ByldLoader.tsx", component({ loaders, css }));
+
+const formatted = async (file, text) =>
+  prettier.format(text, { ...(await prettier.resolveConfig(file)), filepath: file });
+const loaderFile = path.join(website, "src/components/ByldLoader/ByldLoader.tsx");
+const loaderCode = await formatted(loaderFile, component({ loaders, css }));
+await write("code/ByldLoader.tsx", loaderCode);
+// The website uses the same component. A trial build (--out) leaves it alone.
+if (!args.out) {
+  const catalogFile = path.join(path.dirname(loaderFile), "ByldLoader.catalog.ts");
+  await writeText(loaderFile, loaderCode);
+  await writeText(catalogFile, await formatted(catalogFile, catalog({ loaders })));
+}
 await write(
   "code/byldiq-loader.html",
   `<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<title>Byld IQ loader markup</title>\n<link rel="stylesheet" href="byldiq-loader.css">\n` +
@@ -108,7 +124,7 @@ await write(
     `</html>\n`,
 );
 
-console.log(`Built ${loaders.length} loaders in ${path.relative(process.cwd(), args.out) || "."}`);
+console.log(`Built ${loaders.length} loaders in ${path.relative(process.cwd(), out) || "."}`);
 if (!mark)
   console.log(
     `No official logo in ${path.relative(repoRoot, brand)}, so the logo loaders were left out.`,
