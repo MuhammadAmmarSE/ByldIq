@@ -13,8 +13,7 @@ export function LoaderCode() {
         heading="Using them"
         description="One component, no dependencies. Colors follow the theme, and the label is what screen readers announce."
       />
-      {/* Plain text: the highlighter's green and indigo read below 4.5:1 on the dark surface. */}
-      <CodeBlock code={USAGE} language="text" filename="Example.tsx" />
+      <CodeBlock code={USAGE} language="tsx" />
     </section>
   );
 }

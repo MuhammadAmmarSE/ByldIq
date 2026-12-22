@@ -324,14 +324,19 @@ test.describe("Tutorials", () => {
     expect(copied).toContain("pnpm add -D @playwright/test @axe-core/playwright");
   });
 
-  test("has no automatically detectable accessibility violations", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/knowledge/tutorials/automated-accessibility-testing-with-axe");
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "best-practice"])
-      .analyze();
-    expect(results.violations).toEqual([]);
-  });
+  // Both themes: code highlighting has its own colors in each.
+  for (const colorScheme of ["light", "dark"] as const) {
+    test(`has no automatically detectable accessibility violations in ${colorScheme} mode`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.goto("/knowledge/tutorials/automated-accessibility-testing-with-axe");
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "best-practice"])
+        .analyze();
+      expect(results.violations).toEqual([]);
+    });
+  }
 });
 
 test.describe("Honest content-type placeholders", () => {

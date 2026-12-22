@@ -30,6 +30,10 @@ Line numbers are `aria-hidden` (decorative, not part of the code's
 meaning). Per-line wrappers are `<span>`, not `<div>`, so nesting inside
 `<code>` stays valid phrasing content.
 
+Highlight colors come from `--color-code-keyword` and `--color-code-string`
+in `tokens.css`, which read at 4.5:1 or better in both themes. Don't use
+`text-accent` or `text-success` for code: they fail in dark mode.
+
 ## Copy
 
 Uses the real Clipboard API (`navigator.clipboard.writeText`). If

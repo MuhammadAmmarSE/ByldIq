@@ -45,6 +45,8 @@
   --color-warning: var(--color-warning);
   --color-warning-foreground: var(--color-warning-foreground);
   --color-focus-ring: var(--color-focus-ring);
+  --color-code-keyword: var(--color-code-keyword);
+  --color-code-string: var(--color-code-string);
 
   /* Tailwind's font-size namespace is `--text-*` (with an optional
      `--text-*--line-height` companion) — not `--font-size-*`. Values are

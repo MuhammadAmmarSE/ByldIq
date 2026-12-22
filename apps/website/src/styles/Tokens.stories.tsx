@@ -16,6 +16,8 @@ const COLOR_SWATCHES = [
   { token: "--color-danger", className: "bg-danger" },
   { token: "--color-success", className: "bg-success" },
   { token: "--color-warning", className: "bg-warning" },
+  { token: "--color-code-keyword", className: "bg-code-keyword" },
+  { token: "--color-code-string", className: "bg-code-string" },
 ] as const;
 
 const TYPE_SCALE = [

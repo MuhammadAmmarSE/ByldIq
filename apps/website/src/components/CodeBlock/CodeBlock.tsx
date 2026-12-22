@@ -20,8 +20,8 @@ const LANGUAGE_LABELS: Record<string, string> = {
 
 const TOKEN_CLASS: Record<Token["type"], string> = {
   plain: "text-foreground",
-  keyword: "text-accent",
-  string: "text-success",
+  keyword: "text-code-keyword",
+  string: "text-code-string",
   comment: "text-muted italic",
   number: "text-foreground",
 };
