@@ -6,19 +6,20 @@ import { Text } from "@/components/Text";
 import { siteConfig } from "@/config/site";
 import { KnowledgeTutorials } from "@/features/knowledge";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 const description =
   "Hands-on, step-by-step tutorials for building and reasoning about real systems.";
 
 export const metadata: Metadata = {
-  title: "Tutorials",
+  title: "Hands-on engineering tutorials",
   description,
   alternates: { canonical: "/knowledge/tutorials" },
   openGraph: {
+    ...sharedOpenGraph,
     title: "Tutorials",
     description,
     url: "/knowledge/tutorials",
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",

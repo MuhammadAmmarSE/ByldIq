@@ -19,7 +19,7 @@ const description =
  * reasoning as `/work/search`.
  */
 export const metadata: Metadata = {
-  title: "Compare Technologies",
+  title: "Compare technologies side by side",
   description,
   alternates: { canonical: "/technology/compare" },
 };

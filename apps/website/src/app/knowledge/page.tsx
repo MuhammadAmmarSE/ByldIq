@@ -4,19 +4,20 @@ import { Container } from "@/components/Container";
 import { siteConfig } from "@/config/site";
 import { KnowledgeExplorer } from "@/features/knowledge";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 const description =
   "Practical guides on product strategy, architecture, AI, accessibility, and commerce — an engineering learning platform, not a blog.";
 
 export const metadata: Metadata = {
-  title: "Knowledge Center",
+  title: "Product engineering guides and playbooks",
   description,
   alternates: { canonical: "/knowledge" },
   openGraph: {
+    ...sharedOpenGraph,
     title: "Knowledge Center",
     description,
     url: "/knowledge",
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",

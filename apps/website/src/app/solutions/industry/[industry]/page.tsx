@@ -5,6 +5,7 @@ import { Container } from "@/components/Container";
 import { siteConfig } from "@/config/site";
 import { INDUSTRIES, IndustryDetail } from "@/features/solutions";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 interface IndustrySolutionPageProps {
   params: Promise<{ industry: string }>;
@@ -29,10 +30,10 @@ export async function generateMetadata({ params }: IndustrySolutionPageProps): P
     description: industry.description,
     alternates: { canonical: `/solutions/industry/${industry.slug}` },
     openGraph: {
+      ...sharedOpenGraph,
       title: `${industry.label} Solutions`,
       description: industry.description,
       url: `/solutions/industry/${industry.slug}`,
-      type: "website",
     },
     twitter: {
       card: "summary_large_image",

@@ -9,11 +9,10 @@ describe("JOURNEY_DEFINITIONS", () => {
     expect(JOURNEY_DEFINITIONS.map((definition) => definition.id)).toEqual([...JOURNEYS]);
   });
 
-  it("gives every journey a non-empty title, description, and example list", () => {
+  it("gives every journey a non-empty title and description", () => {
     for (const definition of JOURNEY_DEFINITIONS) {
       expect(definition.title.length).toBeGreaterThan(0);
       expect(definition.description.length).toBeGreaterThan(0);
-      expect(definition.examples.length).toBeGreaterThan(0);
     }
   });
 });

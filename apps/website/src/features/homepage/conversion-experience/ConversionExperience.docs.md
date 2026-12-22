@@ -1,22 +1,17 @@
 # ConversionExperience
 
-CLAUDE.md Part 19's Final CTA / Conversion Experience — a decision engine
-with five next steps (`DecisionCards`), one highlighted per journey but
-never forced, plus a calendar preview, FAQ, and newsletter signup.
+CLAUDE.md Part 19's last section: three next steps (`DecisionCards`), one
+recommended for the visitor's journey, and four common questions.
 
-## Decision routing
+**Plan your product** opens BuildPath, **Ask Byld** opens the companion,
+**See what we built** opens Davinci Sphere.
 
-Each card routes differently: **Book Discovery** reveals an illustrative
-`CalendarPreview` in place; **Use BuildPath** and **Explore Knowledge**
-navigate to their real pages (Phases 9 and 10); **Talk to Byld** opens the
-AI Companion (Phase 8) directly; **Download Resources** shows a toast
-explaining the resources aren't published yet, rather than a dead link or
-broken download.
+## Nothing that can't be delivered
 
-## Honesty
+There is no booking, newsletter or download here. Earlier versions had all
+three with nothing behind them: the calendar promised a follow-up email
+without asking for an address, and the newsletter said "subscribed" and
+dropped it. Add a card once a real inbox or calendar exists.
 
-The calendar and newsletter are real, working UI — clicking a slot or
-submitting an email genuinely updates state and gives feedback — but
-neither has a backend yet. Both say so in their own copy ("we'll follow
-up by email to confirm", "no discounts, no spam") rather than pretending
-to book or send anything.
+`CalendarPreview` is still in this folder because the solution pages use it.
+It has the same problem.

@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   title: "Search technologies",
   description: "Search Byld IQ's technology library by name, category, or use case.",
   alternates: { canonical: "/technology/search" },
+  // Nothing of its own to rank, but its links still count.
+  robots: { index: false, follow: true },
 };
 
 /**

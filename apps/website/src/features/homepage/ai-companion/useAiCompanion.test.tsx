@@ -57,16 +57,16 @@ describe("useAiCompanion", () => {
   it("greets with a section-based greeting when currentSection is set but no pageContext is", () => {
     const { result } = renderHook(() => useAiCompanion(), { wrapper });
 
-    act(() => result.current.setCurrentSection("technology-ecosystem"));
+    act(() => result.current.setCurrentSection("our-work"));
     act(() => result.current.open());
 
-    expect(result.current.messages[0]?.content).toContain("our technology choices");
+    expect(result.current.messages[0]?.content).toContain("the retail platform we built");
   });
 
   it("prioritizes pageContext over currentSection when both are set", () => {
     const { result } = renderHook(() => useAiCompanion(), { wrapper });
 
-    act(() => result.current.setCurrentSection("technology-ecosystem"));
+    act(() => result.current.setCurrentSection("our-work"));
     act(() =>
       result.current.setPageContext({ label: "Startup Product Engineering", slug: "startup" }),
     );

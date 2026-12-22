@@ -9,6 +9,7 @@ import {
   KnowledgePlaybookDetail,
 } from "@/features/knowledge";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 interface KnowledgePlaybookPageProps {
   params: Promise<{ slug: string }>;
@@ -35,8 +36,10 @@ export async function generateMetadata({ params }: KnowledgePlaybookPageProps): 
   return {
     title: article.title,
     description: article.summary,
-    alternates: { canonical: `/knowledge/playbooks/${article.slug}` },
+    // Same text as the article, laid out as a checklist: credit the article.
+    alternates: { canonical: `/knowledge/${article.slug}` },
     openGraph: {
+      ...sharedOpenGraph,
       title: article.title,
       description: article.summary,
       url: `/knowledge/playbooks/${article.slug}`,

@@ -149,11 +149,12 @@ test.describe("Solutions navigation", () => {
     await page.goto("/");
 
     await page.getByRole("button", { name: "Solutions" }).click();
+    const menu = page.getByLabel("Solutions menu");
     for (const label of SOLUTION_NAV_LABELS) {
-      await expect(page.getByRole("link", { name: label, exact: true })).toBeVisible();
+      await expect(menu.getByRole("link", { name: label, exact: true })).toBeVisible();
     }
 
-    await page.getByRole("link", { name: "Enterprise", exact: true }).click();
+    await menu.getByRole("link", { name: "Enterprise", exact: true }).click();
     await expect(page).toHaveURL(/\/solutions\/enterprise$/);
   });
 

@@ -6,6 +6,7 @@ import { siteConfig } from "@/config/site";
 import { TECHNOLOGIES, WorkExplorer } from "@/features/case-studies";
 import { ScrollDepthTracker } from "@/features/homepage/shared";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 interface TechnologyWorkPageProps {
   params: Promise<{ technology: string }>;
@@ -32,11 +33,13 @@ export async function generateMetadata({ params }: TechnologyWorkPageProps): Pro
     title,
     description,
     alternates: { canonical: `/work/technology/${technology.slug}` },
+    // A filtered view of /work with one or two stories: not a page to rank.
+    robots: { index: false, follow: true },
     openGraph: {
+      ...sharedOpenGraph,
       title,
       description,
       url: `/work/technology/${technology.slug}`,
-      type: "website",
     },
     twitter: {
       card: "summary_large_image",

@@ -1,15 +1,10 @@
 # BuildPathPreview
 
-CLAUDE.md Part 17's BuildPath, scoped to a homepage teaser rather than the
-full 11-stage questionnaire (which is BuildPath-scale product surface for
-a future milestone). Composes `QuestionnaireTaste` (one real, working
-multiple-choice question) and `RoadmapPreview` (the design system's
-`Timeline`, reused) — selecting a goal updates the roadmap's Phase 1
-description live, so the "preview" is a genuine interaction, not a static
-mock.
+BuildPath's first question, working on the homepage (CLAUDE.md Part 17):
+`QuestionnaireTaste` asks for a goal and `RoadmapPreview` answers with the
+first phase.
 
-## Navigation
-
-The CTA links to a real `/buildpath` page (a genuine "coming soon" page
-explaining the vision) rather than a modal or a dead link — consistent
-with the Proof Engine's case-study pages (Phase 5).
+The goal starts from the journey chosen at the top of the page and changes
+when the visitor picks another. The button passes it on as `?solution=`, so
+BuildPath opens with that answer filled in. A test checks that every goal
+points at a solution that exists.

@@ -423,7 +423,7 @@ test.describe("Reading progress and sharing", () => {
     await page.getByRole("button", { name: "Share" }).click();
     await expect(page.getByText("Link copied", { exact: true })).toBeVisible();
     const copied = await page.evaluate(() => navigator.clipboard.readText());
-    expect(copied).toBe("http://localhost:3000/knowledge/validating-an-mvp");
+    expect(copied).toBe("https://www.byldiq.com/knowledge/validating-an-mvp");
   });
 
   test("revisiting an article with saved partial progress offers to jump back in", async ({
@@ -495,11 +495,12 @@ test.describe("Knowledge navigation", () => {
     await page.goto("/");
 
     await page.getByRole("button", { name: "Knowledge", exact: true }).click();
-    await expect(page.getByRole("link", { name: "AI", exact: true })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Learning Paths" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Playbooks" })).toBeVisible();
+    const menu = page.getByLabel("Knowledge menu");
+    await expect(menu.getByRole("link", { name: "AI", exact: true })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Learning Paths" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Playbooks" })).toBeVisible();
 
-    await page.getByRole("link", { name: "Learning Paths" }).click();
+    await menu.getByRole("link", { name: "Learning Paths" }).click();
     await expect(page).toHaveURL(/\/knowledge\/learning-paths$/);
   });
 

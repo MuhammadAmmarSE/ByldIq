@@ -6,6 +6,7 @@ import { siteConfig } from "@/config/site";
 import { BUSINESS_PROBLEMS, WorkExplorer } from "@/features/case-studies";
 import { ScrollDepthTracker } from "@/features/homepage/shared";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 interface BusinessProblemWorkPageProps {
   params: Promise<{ problem: string }>;
@@ -34,11 +35,13 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: `/work/business-problem/${problem.slug}` },
+    // A filtered view of /work with one or two stories: not a page to rank.
+    robots: { index: false, follow: true },
     openGraph: {
+      ...sharedOpenGraph,
       title,
       description,
       url: `/work/business-problem/${problem.slug}`,
-      type: "website",
     },
     twitter: {
       card: "summary_large_image",

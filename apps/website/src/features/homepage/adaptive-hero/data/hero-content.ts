@@ -1,91 +1,61 @@
-import type { JourneyContentMap } from "@/features/homepage/shared";
-
-export interface HeroCta {
-  label: string;
-  href: string;
-}
-
-export interface HeroMetric {
-  label: string;
-  value: number;
-  suffix?: string;
-}
+import type { Journey } from "@/types/journey";
 
 export interface HeroContent {
+  /** Short label for the switcher above the content. */
+  tab: string;
   headline: string;
   supportingCopy: string;
-  primaryCta: HeroCta;
-  secondaryCta: HeroCta;
-  /** Qualitative capability signals, not fabricated statistics — see CLAUDE.md Part 13's "never invent numbers" rule, which this new site's homepage has no client history to substantiate yet. */
-  trustIndicators: string[];
-  technologies: string[];
-  /** Illustrative sample data for the preview panel's mock dashboard — fictional, like the Product Showcase's company data (Part 14), not a claim about Byld IQ itself. */
-  metric: HeroMetric;
+  /** How a project like this starts — three steps, a few words each. */
+  steps: [string, string, string];
+  /** `/solutions/[slug]`, also carried into BuildPath so its first answer is filled in. */
+  solutionSlug: string;
+  solutionLabel: string;
 }
 
 /**
- * CLAUDE.md Part 11's five journey variants, copy taken verbatim from the
- * spec, plus a `default` for visitors who haven't chosen a journey yet.
+ * One path per journey (CLAUDE.md Part 11; headlines from the spec). Short
+ * on purpose: the live demo beside it does the explaining, and the
+ * solution page has the depth.
  */
-export const HERO_CONTENT: JourneyContentMap<HeroContent> = {
-  default: {
-    headline: "Engineer products that create measurable value.",
-    supportingCopy:
-      "We partner with ambitious teams to turn ideas into scalable, reliable digital products.",
-    primaryCta: { label: "Explore Our Process", href: "#product-thinking" },
-    secondaryCta: { label: "See Our Work", href: "#proof-engine" },
-    trustIndicators: ["Product Strategy", "Engineering Excellence", "Long-Term Partnership"],
-    technologies: ["Next.js", "TypeScript", "Cloud Infrastructure"],
-    metric: { label: "Lighthouse score", value: 98 },
-  },
+export const HERO_CONTENT: Record<Journey, HeroContent> = {
   startup: {
+    tab: "Startup",
     headline: "Build products investors believe in.",
-    supportingCopy:
-      "Transform your idea into a scalable digital product through product strategy, engineering and thoughtful execution.",
-    primaryCta: { label: "Build My Product Roadmap", href: "#buildpath-preview" },
-    secondaryCta: { label: "Explore Startup Projects", href: "#proof-engine" },
-    trustIndicators: ["MVP Engineering", "Fundraising-Ready Architecture", "Growth Foundations"],
-    technologies: ["Next.js", "Supabase", "Stripe"],
-    metric: { label: "Monthly active users", value: 12400 },
+    supportingCopy: "Start with the smallest version that proves your idea, then grow it.",
+    steps: ["Test the idea", "Build version one", "Learn from real users"],
+    solutionSlug: "startup",
+    solutionLabel: "How we work with startups",
   },
   enterprise: {
+    tab: "Enterprise",
     headline: "Modernize systems built for tomorrow.",
-    supportingCopy:
-      "Engineer secure, maintainable enterprise platforms without compromising scalability or reliability.",
-    primaryCta: { label: "Plan Enterprise Transformation", href: "#buildpath-preview" },
-    secondaryCta: { label: "Explore Enterprise Systems", href: "#proof-engine" },
-    trustIndicators: ["Legacy Modernization", "Security & Compliance", "Governed Architecture"],
-    technologies: ["Kubernetes", "PostgreSQL", "AWS"],
-    metric: { label: "Platform uptime", value: 99.98, suffix: "%" },
+    supportingCopy: "Replace what slows your teams down, one safe step at a time.",
+    steps: ["Map what you have", "Move one part", "Measure, then repeat"],
+    solutionSlug: "enterprise",
+    solutionLabel: "How we modernize systems",
   },
   commerce: {
+    tab: "Commerce",
     headline: "Commerce engineered for sustainable growth.",
-    supportingCopy:
-      "Create high-performance Shopify experiences that increase conversions while simplifying operations.",
-    primaryCta: { label: "Explore Commerce Solutions", href: "#buildpath-preview" },
-    secondaryCta: { label: "View Revenue Stories", href: "#proof-engine" },
-    trustIndicators: ["Shopify Plus", "Checkout Optimization", "Operational Automation"],
-    technologies: ["Shopify", "Hydrogen", "Klaviyo"],
-    metric: { label: "Checkout conversion", value: 4.8, suffix: "%" },
+    supportingCopy: "A faster store, a simpler checkout, and less manual work behind both.",
+    steps: ["Find where buyers drop off", "Fix the checkout", "Automate the back office"],
+    solutionSlug: "commerce",
+    solutionLabel: "How we build commerce",
   },
   ai: {
+    tab: "AI product",
     headline: "Intelligence designed into every workflow.",
-    supportingCopy:
-      "Design AI-powered products that create measurable business value rather than chasing trends.",
-    primaryCta: { label: "Design My AI Product", href: "#buildpath-preview" },
-    secondaryCta: { label: "Explore AI Architecture", href: "#proof-engine" },
-    trustIndicators: ["Agent Architecture", "RAG Systems", "Responsible AI"],
-    technologies: ["OpenAI", "LangChain", "pgvector"],
-    metric: { label: "Automated workflows / day", value: 8200 },
+    supportingCopy: "AI that does a real job in your product, with people in control.",
+    steps: ["Pick one workflow", "Prove it on your data", "Roll it out safely"],
+    solutionSlug: "artificial-intelligence",
+    solutionLabel: "How we build with AI",
   },
   platform: {
+    tab: "Platform",
     headline: "Platforms engineered to scale with confidence.",
-    supportingCopy:
-      "Build developer platforms, internal systems and cloud-native products designed for long-term growth.",
-    primaryCta: { label: "Plan Platform Architecture", href: "#buildpath-preview" },
-    secondaryCta: { label: "Explore Platform Engineering", href: "#proof-engine" },
-    trustIndicators: ["API Design", "Cloud-Native Infrastructure", "Developer Experience"],
-    technologies: ["Node.js", "GraphQL", "Terraform"],
-    metric: { label: "API requests / sec", value: 3400 },
+    supportingCopy: "APIs, internal tools, and cloud systems your team can build on.",
+    steps: ["Agree on the API", "Automate delivery", "Watch it in production"],
+    solutionSlug: "platform-engineering",
+    solutionLabel: "How we build platforms",
   },
 };

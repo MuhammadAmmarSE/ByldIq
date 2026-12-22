@@ -1,69 +1,61 @@
 "use client";
 
-import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
+import { ArrowRight } from "lucide-react";
 
-import { Badge } from "@/components/Badge";
-import { Heading } from "@/components/Heading";
 import { Icon } from "@/components/Icon";
-import { Text } from "@/components/Text";
 import { cn } from "@/utils/cn";
 
 import type { JourneyCardProps } from "./JourneyCard.types";
 
 /**
- * A single journey choice, per CLAUDE.md Part 10's card layout: icon, title,
- * one sentence, example goals, hover lift, and a selection state. Built on
- * Radix's `RadioGroup.Item` directly (rather than the design system's
- * circular `RadioGroupItem`) — same "single choice from a set" ARIA pattern
- * and keyboard behavior, styled as a card instead of a literal radio input.
+ * One journey (CLAUDE.md Part 10): icon, title, one line. A link rather
+ * than a radio button, because choosing one goes somewhere. A row on
+ * phones, so all five fit on the first screen; a card from `sm` up.
  */
 export function JourneyCard({
   journey,
+  href,
   isSelected,
-  isAnySelected,
+  onSelect,
   onHover,
   className,
 }: JourneyCardProps) {
   return (
-    <RadioGroupPrimitive.Item
-      value={journey.id}
+    <a
+      href={href}
+      aria-current={isSelected ? "true" : undefined}
+      onClick={(event) => onSelect?.(event, journey.id)}
       onPointerEnter={() => onHover?.(journey.id)}
       className={cn(
-        "border-border bg-surface relative flex min-h-52 flex-col items-start gap-4 rounded-lg border p-6 text-left shadow-sm transition",
-        "hover:border-accent/50 hover:-translate-y-1 hover:shadow-md",
+        "group border-border bg-surface flex h-full items-center gap-4 rounded-lg border p-4 shadow-sm transition duration-200",
+        "sm:flex-col sm:items-start sm:p-5",
+        "hover:border-accent/50 hover:shadow-md motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0",
         "focus-visible:ring-focus-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
-        isSelected && "border-accent z-10 -translate-y-1 shadow-lg",
-        // De-emphasize non-selected cards by receding them spatially rather
-        // than dimming opacity/color — opacity on already-muted text drops
-        // below the WCAG AA contrast threshold (caught by the Storybook a11y
-        // gate), and this reads just as clearly as "not the chosen one."
-        isAnySelected && !isSelected && "scale-[0.97] shadow-none",
+        isSelected && "border-accent shadow-md",
         className,
       )}
     >
       <span
         className={cn(
-          "flex size-12 items-center justify-center rounded-full transition-colors",
-          isSelected ? "bg-accent text-accent-foreground" : "bg-accent/10 text-accent",
+          "flex size-11 shrink-0 items-center justify-center rounded-full transition-colors",
+          isSelected
+            ? "bg-accent text-accent-foreground"
+            : "bg-accent/10 text-accent group-hover:bg-accent group-hover:text-accent-foreground",
         )}
       >
-        <Icon icon={journey.icon} size="lg" />
+        <Icon icon={journey.icon} />
       </span>
 
-      <div className="space-y-1.5">
-        <Heading variant="h5" as="h2">
-          {journey.title}
-        </Heading>
-        <Text variant="caption">{journey.description}</Text>
-      </div>
+      <span className="min-w-0 flex-1">
+        <span className="text-foreground block font-medium">{journey.title}</span>
+        <span className="text-muted mt-1 block text-sm">{journey.description}</span>
+      </span>
 
-      <div className="mt-auto flex flex-wrap gap-1.5">
-        {journey.examples.map((example) => (
-          <Badge key={example} variant="neutral">
-            {example}
-          </Badge>
-        ))}
-      </div>
-    </RadioGroupPrimitive.Item>
+      <Icon
+        icon={ArrowRight}
+        size="sm"
+        className="text-muted group-hover:text-accent shrink-0 transition motion-safe:group-hover:translate-x-1"
+      />
+    </a>
   );
 }

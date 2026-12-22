@@ -35,7 +35,15 @@ export function HomepageSection({
   useCurrentSectionSync(analyticsId ?? id, ref);
 
   return (
-    <section id={id} ref={ref} className={cn("py-16 sm:py-24", className)} {...props}>
+    <section
+      id={id}
+      ref={ref}
+      // Focusable from script only, so `scrollToSection` can bring keyboard
+      // and screen reader users along with the scroll.
+      tabIndex={-1}
+      className={cn("scroll-mt-4 py-14 outline-none sm:py-20", className)}
+      {...props}
+    >
       <Container size={containerSize}>{children}</Container>
     </section>
   );

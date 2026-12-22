@@ -16,6 +16,8 @@ interface SharePageProps {
 export const metadata: Metadata = {
   title: "A shared BuildPath plan",
   description: "A product plan built with BuildPath.",
+  // Someone's own plan: readable by anyone with the link, never searchable.
+  robots: { index: false, follow: false },
 };
 
 /**

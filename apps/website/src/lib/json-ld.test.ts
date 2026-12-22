@@ -37,6 +37,7 @@ describe("organizationJsonLd", () => {
       "@type": "Organization",
       name: siteConfig.name,
       url: siteConfig.url,
+      description: siteConfig.description,
     });
   });
 });

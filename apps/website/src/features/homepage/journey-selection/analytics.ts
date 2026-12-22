@@ -5,8 +5,6 @@ declare module "@/types/analytics" {
   interface AnalyticsEventMap {
     journey_hovered: { journey: Journey };
     journey_selected: { journey: Journey; previousJourney: Journey | null };
-    /** "Visitors can reset their journey at any time." */
-    journey_reset: { previousJourney: Journey | null };
   }
 }
 

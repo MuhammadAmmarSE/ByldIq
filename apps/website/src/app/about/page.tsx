@@ -21,6 +21,7 @@ import {
 import { ScrollIndicator } from "@/features/homepage/arrival";
 import { ScrollDepthTracker } from "@/features/homepage/shared";
 import { breadcrumbJsonLd, jsonLdScriptProps, organizationJsonLd } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 const description =
   "Byld IQ combines product thinking, design, engineering, and technology strategy to build " +
@@ -28,14 +29,14 @@ const description =
   "what we believe.";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About our product engineering company",
   description,
   alternates: { canonical: "/about" },
   openGraph: {
+    ...sharedOpenGraph,
     title: "About Byld IQ",
     description,
     url: "/about",
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",

@@ -22,6 +22,7 @@ import {
   KnowledgeWhyItMatters,
 } from "@/features/knowledge";
 import { articleJsonLd, breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 interface KnowledgeArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -46,6 +47,7 @@ export async function generateMetadata({ params }: KnowledgeArticlePageProps): P
     description: article.summary,
     alternates: { canonical: `/knowledge/${article.slug}` },
     openGraph: {
+      ...sharedOpenGraph,
       title: article.title,
       description: article.summary,
       url: `/knowledge/${article.slug}`,

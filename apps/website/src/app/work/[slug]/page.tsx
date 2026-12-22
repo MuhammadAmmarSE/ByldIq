@@ -28,6 +28,7 @@ import {
 } from "@/features/case-studies";
 import { ScrollDepthTracker } from "@/features/homepage/shared";
 import { articleJsonLd, breadcrumbJsonLd, faqPageJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 interface CaseStudyPageProps {
   params: Promise<{ slug: string }>;
@@ -56,6 +57,7 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
     description: found.caseStudy.executiveSummary,
     alternates: { canonical: `/work/${found.caseStudy.slug}` },
     openGraph: {
+      ...sharedOpenGraph,
       title: found.caseStudy.headline,
       description: found.caseStudy.executiveSummary,
       url: `/work/${found.caseStudy.slug}`,

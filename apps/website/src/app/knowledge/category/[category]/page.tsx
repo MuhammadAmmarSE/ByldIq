@@ -5,6 +5,7 @@ import { Container } from "@/components/Container";
 import { siteConfig } from "@/config/site";
 import { KnowledgeExplorer, POPULATED_CATEGORIES } from "@/features/knowledge";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 interface CategoryKnowledgePageProps {
   params: Promise<{ category: string }>;
@@ -32,10 +33,10 @@ export async function generateMetadata({ params }: CategoryKnowledgePageProps): 
     description,
     alternates: { canonical: `/knowledge/category/${category.slug}` },
     openGraph: {
+      ...sharedOpenGraph,
       title,
       description,
       url: `/knowledge/category/${category.slug}`,
-      type: "website",
     },
     twitter: {
       card: "summary_large_image",

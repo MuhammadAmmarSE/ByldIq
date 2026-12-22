@@ -20,6 +20,7 @@ import {
   TechnologyExplorer,
 } from "@/features/solutions";
 import { breadcrumbJsonLd, faqPageJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 interface SolutionPageProps {
   params: Promise<{ slug: string }>;
@@ -39,19 +40,22 @@ export async function generateMetadata({ params }: SolutionPageProps): Promise<M
   const solution = getSolution(slug);
   if (!solution) return {};
 
+  // "Automation" alone could be anything; people search for the service.
+  const title = solution.title.endsWith("Teams") ? solution.title : `${solution.title} services`;
+
   return {
-    title: solution.title,
+    title,
     description: solution.heroSupportingCopy,
     alternates: { canonical: `/solutions/${solution.slug}` },
     openGraph: {
-      title: solution.title,
+      ...sharedOpenGraph,
+      title,
       description: solution.heroSupportingCopy,
       url: `/solutions/${solution.slug}`,
-      type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: solution.title,
+      title,
       description: solution.heroSupportingCopy,
     },
   };

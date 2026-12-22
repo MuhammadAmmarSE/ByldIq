@@ -1,16 +1,14 @@
 "use client";
 
-import { useCallback } from "react";
-import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
+import type { MouseEvent } from "react";
 
-import { Button } from "@/components/Button";
 import { Heading } from "@/components/Heading";
-import { Reveal } from "@/components/Reveal";
 import { Text } from "@/components/Text";
 import { useAnalytics } from "@/providers/AnalyticsProvider";
 import { useAppStore } from "@/providers/StoreProvider";
 import type { Journey } from "@/types/journey";
 import { cn } from "@/utils/cn";
+import { scrollToSection } from "@/utils/scrollToSection";
 
 import "./analytics";
 
@@ -18,80 +16,54 @@ import { JOURNEY_DEFINITIONS } from "./data/journeys";
 import { JourneyCard } from "./JourneyCard";
 import type { JourneySelectorProps } from "./JourneySelector.types";
 
+/** The section each card leads to — `AdaptiveHero`, which shows the chosen journey. */
+export const YOUR_PATH_SECTION_ID = "your-path";
+
 /**
- * CLAUDE.md Part 10's Journey Selection Engine: five cards, one choice,
- * instant homepage personalization. Radix's `RadioGroup` gives us arrow-key
- * roving focus and native radio ARIA semantics for free — every requirement
- * in "Accessibility" (keyboard, focus, screen reader announcement) falls out
- * of using the primitive correctly rather than needing bespoke handling.
+ * CLAUDE.md Part 10's Journey Selection Engine: one question, five
+ * answers. Each card is a link to the section that answers it, so a choice
+ * always takes the visitor somewhere — including without JavaScript, where
+ * the plain anchor still jumps there.
  */
 export function JourneySelector({ className }: JourneySelectorProps) {
   const journey = useAppStore((state) => state.journey);
   const setJourney = useAppStore((state) => state.setJourney);
   const analytics = useAnalytics();
 
-  const handleSelect = useCallback(
-    (value: string) => {
-      const nextJourney = value as Journey;
-      analytics.track("journey_selected", { journey: nextJourney, previousJourney: journey });
-      setJourney(nextJourney);
-    },
-    [analytics, journey, setJourney],
-  );
+  function handleSelect(event: MouseEvent<HTMLAnchorElement>, nextJourney: Journey) {
+    analytics.track("journey_selected", { journey: nextJourney, previousJourney: journey });
+    setJourney(nextJourney);
 
-  const handleHover = useCallback(
-    (hovered: Journey) => {
-      analytics.track("journey_hovered", { journey: hovered });
-    },
-    [analytics],
-  );
-
-  const handleReset = useCallback(() => {
-    analytics.track("journey_reset", { previousJourney: journey });
-    setJourney(null);
-  }, [analytics, journey, setJourney]);
+    // Leave "open in new tab" and friends to the browser.
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    if (scrollToSection(YOUR_PATH_SECTION_ID)) event.preventDefault();
+  }
 
   return (
-    <div className={cn("space-y-8", className)}>
-      <div className="space-y-2 text-center">
-        {/* The first heading on the composed homepage (CLAUDE.md Part 10:
-            "Byld IQ asks 'What are you building?'") — journey selection
-            comes before the hero in the documented flow, so it owns the
-            page's `h1`. */}
-        <Heading variant="h2" as="h1">
+    <div className={cn("space-y-8 sm:space-y-10", className)}>
+      <div className="mx-auto max-w-2xl space-y-4 text-center">
+        {/* The page's `h1` (CLAUDE.md Part 10: "Byld IQ asks 'What are you building?'"). */}
+        <Heading variant="display" as="h1" className="text-4xl sm:text-5xl lg:text-6xl">
           What are you building?
         </Heading>
         <Text variant="subtitle">
-          Choose the path that matches where you are today — we&apos;ll personalize the rest of the
-          page around it.
+          We design and build web, mobile, and AI products. Pick one and try it.
         </Text>
       </div>
 
-      <RadioGroupPrimitive.Root
-        value={journey ?? ""}
-        onValueChange={handleSelect}
-        aria-label="Choose the journey that matches what you're building"
-        className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5"
-      >
-        {JOURNEY_DEFINITIONS.map((definition, index) => (
-          <Reveal key={definition.id} delay={index * 0.06}>
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
+        {JOURNEY_DEFINITIONS.map((definition) => (
+          <li key={definition.id}>
             <JourneyCard
               journey={definition}
+              href={`#${YOUR_PATH_SECTION_ID}`}
               isSelected={journey === definition.id}
-              isAnySelected={journey !== null}
-              onHover={handleHover}
+              onSelect={handleSelect}
+              onHover={(hovered) => analytics.track("journey_hovered", { journey: hovered })}
             />
-          </Reveal>
+          </li>
         ))}
-      </RadioGroupPrimitive.Root>
-
-      {journey && (
-        <div className="mt-6 flex justify-center">
-          <Button variant="ghost" size="sm" onClick={handleReset}>
-            Change journey
-          </Button>
-        </div>
-      )}
+      </ul>
     </div>
   );
 }

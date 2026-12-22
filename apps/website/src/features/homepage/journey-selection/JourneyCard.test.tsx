@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
+import userEvent from "@testing-library/user-event";
 import type { ComponentProps } from "react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -15,31 +15,31 @@ function requireFirstJourney(): JourneyDefinition {
 const startup = requireFirstJourney();
 
 function renderCard(props: Partial<ComponentProps<typeof JourneyCard>> = {}) {
-  return render(
-    <RadioGroupPrimitive.Root aria-label="Journey">
-      <JourneyCard journey={startup} isSelected={false} isAnySelected={false} {...props} />
-    </RadioGroupPrimitive.Root>,
-  );
+  return render(<JourneyCard journey={startup} href="#your-path" isSelected={false} {...props} />);
 }
 
 describe("JourneyCard", () => {
-  it("renders the journey's title, description, and examples", () => {
+  it("is a link to where the journey continues, with its title and description", () => {
     renderCard();
-    expect(screen.getByText(startup.title)).toBeInTheDocument();
-    expect(screen.getByText(startup.description)).toBeInTheDocument();
-    for (const example of startup.examples) {
-      expect(screen.getByText(example)).toBeInTheDocument();
-    }
+    const link = screen.getByRole("link");
+    expect(link).toHaveAttribute("href", "#your-path");
+    expect(link).toHaveTextContent(startup.title);
+    expect(link).toHaveTextContent(startup.description);
   });
 
-  it("calls onHover when the pointer enters the card", () => {
-    const onHover = vi.fn();
-    renderCard({ onHover });
+  it("marks the chosen journey for assistive technology", () => {
+    renderCard({ isSelected: true });
+    expect(screen.getByRole("link")).toHaveAttribute("aria-current", "true");
+  });
 
-    // React implements `onPointerEnter` on top of the native, bubbling
-    // `pointerover` event — dispatching `pointerenter` directly (which
-    // doesn't bubble) wouldn't reach React's delegated listener.
-    screen.getByRole("radio").dispatchEvent(new PointerEvent("pointerover", { bubbles: true }));
+  it("reports hover and selection with the journey's id", async () => {
+    const user = userEvent.setup();
+    const onHover = vi.fn();
+    const onSelect = vi.fn();
+    renderCard({ onHover, onSelect });
+
+    await user.click(screen.getByRole("link"));
     expect(onHover).toHaveBeenCalledWith(startup.id);
+    expect(onSelect).toHaveBeenCalledWith(expect.anything(), startup.id);
   });
 });

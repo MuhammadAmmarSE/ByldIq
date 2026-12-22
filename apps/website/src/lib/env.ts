@@ -10,6 +10,19 @@ import { z } from "zod";
  * or loop over `process.env` here, it breaks the inlining.
  */
 
+/** The one address search engines should know the site by. */
+const PRODUCTION_SITE_URL = "https://www.byldiq.com";
+
+/**
+ * Canonical links, the sitemap and structured data are all built from this.
+ * A production build must never publish a localhost address, whether the
+ * variable is missing or was copied from `.env.example`.
+ */
+export function resolveSiteUrl(value: string | undefined, nodeEnv: string | undefined) {
+  const isLocal = !value || /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(value);
+  return nodeEnv === "production" && isLocal ? PRODUCTION_SITE_URL : value;
+}
+
 const serverSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
 });
@@ -27,7 +40,7 @@ const parsedServerEnv = serverSchema.safeParse({
 });
 
 const parsedClientEnv = clientSchema.safeParse({
-  NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+  NEXT_PUBLIC_SITE_URL: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL, process.env.NODE_ENV),
   NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
   NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
   NEXT_PUBLIC_GA_ID: process.env.NEXT_PUBLIC_GA_ID,

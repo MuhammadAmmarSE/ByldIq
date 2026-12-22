@@ -449,8 +449,8 @@ track the homepage preview module specifically.
   `BreadcrumbList` only.
 - `sitemap.ts` lists `/knowledge`, all 7 `/knowledge/[slug]` routes, all 6
   `/knowledge/category/[category]` routes, `/knowledge/learning-paths`
-  and its 1 path route, `/knowledge/playbooks` and its 3 dedicated
-  playbook routes (Milestone 15), and `/knowledge/tutorials` and its 1
+  and its 1 path route, `/knowledge/playbooks` (its 3 playbook routes
+  repeat an article's text, so their canonical is that article), and `/knowledge/tutorials` and its 1
   tutorial route (Milestone 15). `/knowledge/search` and the two
   remaining honest placeholders are deliberately excluded.
 

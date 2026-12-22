@@ -67,23 +67,26 @@ export function BuildPathShell({
 
   const didSyncFromUrl = useRef(false);
 
-  // URL -> store, once, on mount. A bookmarked/shared "?stage=..." link
-  // wins over whatever stage a previous session left off at.
+  // URL -> store, once. A bookmarked/shared "?stage=..." link wins over
+  // whatever stage a previous session left off at. Waits for the saved
+  // plan: any store write before it loads is persisted too, and would
+  // replace that plan with an empty one.
   useEffect(() => {
-    if (didSyncFromUrl.current) return;
+    if (!hasHydrated || didSyncFromUrl.current) return;
     didSyncFromUrl.current = true;
     const stageParam = searchParams.get("stage");
     if (isBuildPathStage(stageParam)) setStage(stageParam);
-  }, [searchParams, setStage]);
+  }, [hasHydrated, searchParams, setStage]);
 
   // store -> URL, whenever the stage changes.
   useEffect(() => {
+    if (!hasHydrated) return;
     const params = new URLSearchParams(searchParams.toString());
     if (params.get("stage") !== stage) {
       params.set("stage", stage);
       router.replace(`/buildpath?${params.toString()}`, { scroll: false });
     }
-  }, [stage, router, searchParams]);
+  }, [hasHydrated, stage, router, searchParams]);
 
   // Apply entry context exactly once, after rehydration confirms whether
   // this is genuinely a fresh session (see BuildPathStoreProvider's

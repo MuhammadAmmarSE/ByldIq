@@ -11,19 +11,20 @@ import {
   SolutionsHero,
 } from "@/features/solutions";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 const description =
   "Explore how Byld IQ approaches product engineering across twelve solution areas and the industries we build for — from startup MVPs to enterprise modernization.";
 
 export const metadata: Metadata = {
-  title: "Solutions",
+  title: "Product engineering services and solutions",
   description,
   alternates: { canonical: "/solutions" },
   openGraph: {
+    ...sharedOpenGraph,
     title: "Solutions",
     description,
     url: "/solutions",
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",

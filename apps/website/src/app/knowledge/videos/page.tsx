@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   title: "Videos",
   description,
   alternates: { canonical: "/knowledge/videos" },
+  // Nothing of its own to rank, but its links still count.
+  robots: { index: false, follow: true },
 };
 
 /**

@@ -17,11 +17,11 @@ describe("getRecommendedCardId", () => {
     expect(getRecommendedCardId(null)).toBe("buildpath");
   });
 
-  it("recommends Book Discovery for the enterprise journey", () => {
-    expect(getRecommendedCardId("enterprise")).toBe("book-discovery");
+  it("recommends planning for journeys that start with a roadmap", () => {
+    expect(getRecommendedCardId("enterprise")).toBe("buildpath");
   });
 
-  it("recommends Talk to Byld for the AI journey", () => {
+  it("recommends asking Byld for the AI journey", () => {
     expect(getRecommendedCardId("ai")).toBe("talk-to-byld");
   });
 });

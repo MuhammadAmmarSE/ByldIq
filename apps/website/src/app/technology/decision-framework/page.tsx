@@ -4,6 +4,7 @@ import { Container } from "@/components/Container";
 import { siteConfig } from "@/config/site";
 import { DecisionWizard } from "@/features/technology";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 const description =
   "Answer two questions about what you're building and what matters most, and see real technology candidates with their own honest trade-offs — not a generated score.";
@@ -13,10 +14,10 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/technology/decision-framework" },
   openGraph: {
+    ...sharedOpenGraph,
     title: "Technology Decision Framework",
     description,
     url: "/technology/decision-framework",
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",

@@ -5,6 +5,7 @@ import { Container } from "@/components/Container";
 import { siteConfig } from "@/config/site";
 import { POPULATED_CATEGORIES, TechnologyExplorer } from "@/features/technology";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 interface CategoryTechnologyPageProps {
   params: Promise<{ category: string }>;
@@ -32,10 +33,10 @@ export async function generateMetadata({ params }: CategoryTechnologyPageProps):
     description,
     alternates: { canonical: `/technology/category/${category.slug}` },
     openGraph: {
+      ...sharedOpenGraph,
       title,
       description,
       url: `/technology/category/${category.slug}`,
-      type: "website",
     },
     twitter: {
       card: "summary_large_image",

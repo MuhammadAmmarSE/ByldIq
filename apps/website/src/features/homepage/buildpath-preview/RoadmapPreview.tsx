@@ -4,7 +4,7 @@ import { cn } from "@/utils/cn";
 import { BUILDPATH_GOALS } from "./data/goals";
 import type { RoadmapPreviewProps } from "./RoadmapPreview.types";
 
-const DEFAULT_PHASE_ONE_DESCRIPTION = "Choose a goal above to see how Phase 1 would adapt to it.";
+const DEFAULT_PHASE_ONE_DESCRIPTION = "Pick a goal to see this step change.";
 
 /** CLAUDE.md Part 17's phased roadmap (Research -> MVP -> Growth -> Scale -> Optimization), reused from the design system's `Timeline`. */
 export function RoadmapPreview({ selectedGoalId, className }: RoadmapPreviewProps) {

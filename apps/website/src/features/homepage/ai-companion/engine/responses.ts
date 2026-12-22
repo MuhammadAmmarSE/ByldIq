@@ -188,17 +188,12 @@ export function getGroundedAnswer(
  * reference in a greeting via `getPageContextGreeting` — deliberately not
  * every section (`AiCompanionState.currentSection`'s full id list),
  * since something like "Looks like you're exploring journey selection"
- * wouldn't read naturally the way "Looks like you're exploring what we
- * build" does. Used only when no more specific `pageContext` is set.
+ * wouldn't read naturally the way "Looks like you're exploring our work"
+ * does. Used only when no more specific `pageContext` is set.
  */
 export const SECTION_LABELS: Record<string, string> = {
-  "what-we-build": "what we build",
-  "technology-ecosystem": "our technology choices",
-  "product-thinking": "how we approach product engineering",
-  "proof-engine": "our past work",
-  "social-proof": "client outcomes",
-  "engineering-excellence": "our engineering process",
-  "knowledge-center": "the Knowledge Center",
+  "our-work": "Davinci Sphere, the retail platform we built",
+  "buildpath-preview": "where your product would start",
 };
 
 /**

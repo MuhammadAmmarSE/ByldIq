@@ -1,10 +1,7 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
-import Link from "next/link";
 
-import { Icon } from "@/components/Icon";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Text } from "@/components/Text";
 import { staggerContainer, staggerItemTransformOnly } from "@/lib/motion-variants";
@@ -18,12 +15,8 @@ import type { EngineeringStandardsProps } from "./EngineeringStandards.types";
 
 /**
  * CLAUDE.md Milestone 13 §5's Engineering Standards, in the spec's own
- * manifesto voice (see `data/engineering-standards.ts`). Deliberately not
- * a duplicate of the homepage's `EngineeringExcellenceEngine` (CLAUDE.md
- * Part 15) — that section demonstrates *how* these principles show up in
- * this actual repository (real CI stages, real testing tools); this one
- * states *why* they exist. The "see it in practice" link connects the two
- * rather than repeating one inside the other.
+ * manifesto voice (see `data/engineering-standards.ts`). Not a
+ * list of tools: it states *why* each principle exists.
  */
 export function EngineeringStandards({ className }: EngineeringStandardsProps) {
   const analytics = useAnalytics();
@@ -37,17 +30,7 @@ export function EngineeringStandards({ className }: EngineeringStandardsProps) {
       <SectionHeader
         eyebrow="Engineering Standards"
         heading="What we won't compromise on."
-        description="Every one of these is a real standard applied to this repository, not aspirational copy — see it in practice on the homepage's Engineering Excellence section."
-        actions={
-          <Link
-            href="/#engineering-excellence"
-            className="text-accent hover:text-accent/80 inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline"
-            onClick={() => analytics.track("about_cta_selected", { cta: "engineering-excellence" })}
-          >
-            See it in practice
-            <Icon icon={ArrowRight} size="xs" />
-          </Link>
-        }
+        description="Every one of these is a real standard applied to this website, not aspirational copy."
       />
 
       <motion.dl

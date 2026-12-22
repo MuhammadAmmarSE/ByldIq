@@ -23,9 +23,11 @@ interface BuildPathPageProps {
 }
 
 export const metadata: Metadata = {
-  title: "BuildPath",
+  title: "BuildPath: plan your product roadmap",
   description:
-    "BuildPath turns a conversation about your product into a roadmap, technology recommendations, and next steps.",
+    "Answer a few questions about your product and get a roadmap, technology recommendations and next steps in about three minutes. No sign-up.",
+  // Also covers every `?solution=` / `?technology=` link into this page.
+  alternates: { canonical: "/buildpath" },
 };
 
 /**

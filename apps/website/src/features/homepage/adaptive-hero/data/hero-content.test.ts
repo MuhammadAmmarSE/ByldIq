@@ -1,24 +1,26 @@
 import { describe, expect, it } from "vitest";
 
+import { SOLUTIONS } from "@/features/solutions";
 import { JOURNEYS } from "@/types/journey";
 
 import { HERO_CONTENT } from "./hero-content";
 
 describe("HERO_CONTENT", () => {
-  it("defines content for every journey plus a default", () => {
-    const keys = Object.keys(HERO_CONTENT);
-    expect(keys).toEqual(expect.arrayContaining([...JOURNEYS, "default"]));
-    expect(keys).toHaveLength(JOURNEYS.length + 1);
+  it("has content for every journey", () => {
+    expect(Object.keys(HERO_CONTENT).sort()).toEqual([...JOURNEYS].sort());
   });
 
-  it("gives every variant a headline, both CTAs, and at least one trust indicator", () => {
-    for (const content of Object.values(HERO_CONTENT)) {
-      expect(content.headline.length).toBeGreaterThan(0);
-      expect(content.primaryCta.label.length).toBeGreaterThan(0);
-      expect(content.primaryCta.href.startsWith("#")).toBe(true);
-      expect(content.secondaryCta.label.length).toBeGreaterThan(0);
-      expect(content.trustIndicators.length).toBeGreaterThan(0);
-      expect(content.technologies.length).toBeGreaterThan(0);
+  it("links every journey to a solution page that exists, for the same journey", () => {
+    for (const journey of JOURNEYS) {
+      const solution = SOLUTIONS.find(({ slug }) => slug === HERO_CONTENT[journey].solutionSlug);
+      expect(solution?.journey).toBe(journey);
+    }
+  });
+
+  it("stays short, so the demo does the explaining", () => {
+    for (const { headline, supportingCopy, steps } of Object.values(HERO_CONTENT)) {
+      const words = [headline, supportingCopy, ...steps].join(" ").split(/\s+/);
+      expect(words.length).toBeLessThanOrEqual(40);
     }
   });
 });

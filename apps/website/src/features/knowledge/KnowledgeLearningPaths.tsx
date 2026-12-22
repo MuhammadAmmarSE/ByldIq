@@ -21,7 +21,7 @@ export function KnowledgeLearningPaths({ className }: KnowledgeLearningPathsProp
       {LEARNING_PATHS.map((path) => (
         <Card key={path.slug} className="flex h-full flex-col p-6">
           <Badge variant="neutral">{path.articleSlugs.length} articles</Badge>
-          <Heading variant="h4" as="h3" className="mt-3">
+          <Heading variant="h4" as="h2" className="mt-3">
             <Link
               href={`/knowledge/learning-paths/${path.slug}`}
               className="hover:text-accent transition-colors"

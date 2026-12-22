@@ -1,4 +1,3 @@
-import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import { JOURNEY_DEFINITIONS } from "./data/journeys";
@@ -14,14 +13,16 @@ const meta = {
   component: JourneyCard,
   args: {
     journey: startupJourney,
+    href: "#your-path",
     isSelected: false,
-    isAnySelected: false,
   },
-  render: (args) => (
-    <RadioGroupPrimitive.Root aria-label="Journey" className="max-w-xs">
-      <JourneyCard {...args} />
-    </RadioGroupPrimitive.Root>
-  ),
+  decorators: [
+    (Story) => (
+      <div className="max-w-xs">
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof JourneyCard>;
 
 export default meta;
@@ -31,10 +32,5 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const Selected: Story = {
-  args: { isSelected: true, isAnySelected: true },
-};
-
-export const Deemphasized: Story = {
-  name: "Deemphasized (another card is selected)",
-  args: { isSelected: false, isAnySelected: true },
+  args: { isSelected: true },
 };

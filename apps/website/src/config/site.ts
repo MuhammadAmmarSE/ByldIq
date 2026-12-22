@@ -3,6 +3,8 @@ import type { NavItem } from "@/types/navigation";
 
 export const siteConfig = {
   name: "Byld IQ",
+  description:
+    "Byld IQ is a product engineering company. We design and build web, mobile and AI products for startups and enterprises.",
   url: env.NEXT_PUBLIC_SITE_URL,
   locale: "en-US",
   defaultTheme: "system",

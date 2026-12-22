@@ -56,6 +56,7 @@ export function WorkExplorer({
   initialBusinessProblemFilter,
   headline,
   supportingCopy,
+  spotlight,
 }: WorkExplorerProps) {
   const [query, setQuery] = useState(initialQuery);
   const [industryFilter, setIndustryFilter] = useState<string | null>(
@@ -145,6 +146,8 @@ export function WorkExplorer({
         headline={headline}
         supportingCopy={supportingCopy}
       />
+
+      {spotlight}
 
       {primaryFeaturedCaseStudy && primaryFeaturedCompany && (
         <section className="space-y-4" aria-labelledby="work-featured-heading">

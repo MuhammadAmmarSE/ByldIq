@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { useEffect } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const { mockTrack } = vi.hoisted(() => ({ mockTrack: vi.fn() }));
 
@@ -8,42 +9,77 @@ vi.mock("@/providers/AnalyticsProvider", () => ({
   useAnalytics: () => ({ track: mockTrack }),
 }));
 
-import { BUILDPATH_GOALS } from "./data/goals";
+import { SOLUTIONS } from "@/features/solutions";
+import { StoreProvider, useAppStore } from "@/providers/StoreProvider";
+import type { Journey } from "@/types/journey";
+
 import { BuildPathPreview } from "./BuildPathPreview";
+import { BUILDPATH_GOALS } from "./data/goals";
+
+function WithJourney({ journey }: { journey?: Journey }) {
+  const setJourney = useAppStore((state) => state.setJourney);
+  useEffect(() => {
+    if (journey) setJourney(journey);
+  }, [journey, setJourney]);
+  return <BuildPathPreview />;
+}
+
+function renderPreview(journey?: Journey) {
+  return render(
+    <StoreProvider>
+      <WithJourney journey={journey} />
+    </StoreProvider>,
+  );
+}
+
+const cta = () => screen.getByRole("link", { name: "Get my full roadmap" });
 
 describe("BuildPathPreview", () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
   afterEach(() => {
     mockTrack.mockClear();
   });
 
-  it("shows a default Phase 1 description until a goal is selected", () => {
-    render(<BuildPathPreview />);
-    expect(screen.getByText(/choose a goal above/i)).toBeInTheDocument();
+  it("invites a choice before one is made, and still leads to BuildPath", () => {
+    renderPreview();
+    expect(screen.getByText(/pick a goal to see this step change/i)).toBeInTheDocument();
+    expect(cta()).toHaveAttribute("href", "/buildpath");
   });
 
-  it("updates the roadmap preview live when a goal is selected, and tracks it", async () => {
+  it("changes the roadmap and the link when a goal is picked, and tracks it", async () => {
     const user = userEvent.setup();
-    render(<BuildPathPreview />);
+    renderPreview();
 
-    const startupGoal = BUILDPATH_GOALS.find((goal) => goal.id === "launch-startup");
-    if (!startupGoal) throw new Error("Missing launch-startup goal fixture");
+    await user.click(screen.getByRole("button", { name: "Automate a workflow" }));
 
-    await user.click(screen.getByRole("button", { name: startupGoal.label }));
-
-    expect(screen.getByText(startupGoal.recommendation)).toBeInTheDocument();
+    expect(screen.getByText(/map the manual process/i)).toBeInTheDocument();
+    expect(cta()).toHaveAttribute("href", "/buildpath?solution=automation");
     expect(mockTrack).toHaveBeenCalledWith("buildpath_preview_goal_selected", {
-      goal: "launch-startup",
+      goal: "automate",
     });
   });
 
-  it("links the CTA to the real /buildpath route and tracks the click", async () => {
+  it("starts from the journey chosen at the top of the page, until the visitor picks another goal", async () => {
     const user = userEvent.setup();
-    render(<BuildPathPreview />);
+    renderPreview("commerce");
+    expect(cta()).toHaveAttribute("href", "/buildpath?solution=commerce");
 
-    const cta = screen.getByRole("link", { name: /continue in buildpath/i });
-    expect(cta).toHaveAttribute("href", "/buildpath");
+    await user.click(screen.getByRole("button", { name: "Build an AI product" }));
+    expect(cta()).toHaveAttribute("href", "/buildpath?solution=artificial-intelligence");
+  });
 
-    await user.click(cta);
+  it("tracks the main button", async () => {
+    const user = userEvent.setup();
+    renderPreview();
+    await user.click(cta());
     expect(mockTrack).toHaveBeenCalledWith("buildpath_preview_cta_clicked", {});
+  });
+
+  it("sends every goal to a solution BuildPath knows", () => {
+    const slugs = SOLUTIONS.map(({ slug }) => slug);
+    for (const goal of BUILDPATH_GOALS) expect(slugs).toContain(goal.solutionSlug);
   });
 });

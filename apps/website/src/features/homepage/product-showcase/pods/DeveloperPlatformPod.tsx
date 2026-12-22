@@ -50,7 +50,7 @@ export function DeveloperPlatformPod({ onInteraction }: DeveloperPlatformPodProp
       <Card.Header>
         <p className="text-foreground font-medium">Harborline Cloud — API Explorer</p>
       </Card.Header>
-      <Card.Content className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+      <Card.Content className="grid gap-4">
         <ul className="space-y-1.5" role="list">
           {ENDPOINTS.map((endpoint) => (
             <li key={endpoint.id}>

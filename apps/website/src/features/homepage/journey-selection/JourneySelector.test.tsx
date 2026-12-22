@@ -3,88 +3,94 @@ import userEvent from "@testing-library/user-event";
 import { useEffect } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const { mockTrack } = vi.hoisted(() => ({ mockTrack: vi.fn() }));
+const { mockTrack, mockScroll } = vi.hoisted(() => ({
+  mockTrack: vi.fn(),
+  mockScroll: vi.fn(() => true),
+}));
 
 vi.mock("@/providers/AnalyticsProvider", () => ({
   useAnalytics: () => ({ track: mockTrack }),
 }));
+vi.mock("@/utils/scrollToSection", () => ({ scrollToSection: mockScroll }));
 
 import { StoreProvider, useAppStore } from "@/providers/StoreProvider";
 
 import { JourneySelector } from "./JourneySelector";
 
+function CurrentJourney() {
+  return <p data-testid="journey">{useAppStore((state) => state.journey) ?? "none"}</p>;
+}
+
 function renderSelector() {
   return render(
     <StoreProvider>
       <JourneySelector />
+      <CurrentJourney />
     </StoreProvider>,
   );
 }
 
 describe("JourneySelector", () => {
   beforeEach(() => {
-    // The persisted app store (Phase 0) writes journey selection to
-    // localStorage, and StoreProvider rehydrates from it on mount — clear it
-    // so one test's journey selection can't leak into the next.
+    // StoreProvider rehydrates the journey from localStorage on mount, so
+    // one test's choice would leak into the next.
     localStorage.clear();
   });
 
   afterEach(() => {
     mockTrack.mockClear();
+    mockScroll.mockClear();
   });
 
-  it("renders all five journeys as a radio group with no selection by default", () => {
+  it("offers five journeys, each linking to the section that answers it", () => {
     renderSelector();
-
-    const group = screen.getByRole("radiogroup", { name: /choose the journey/i });
-    expect(group).toBeInTheDocument();
-
-    const radios = screen.getAllByRole("radio");
-    expect(radios).toHaveLength(5);
-    expect(radios.every((radio) => radio.getAttribute("aria-checked") === "false")).toBe(true);
+    const links = screen.getAllByRole("link");
+    expect(links).toHaveLength(5);
+    for (const link of links) {
+      expect(link).toHaveAttribute("href", "#your-path");
+      expect(link).not.toHaveAttribute("aria-current");
+    }
   });
 
-  it("selects a journey on click, tracks it, and shows a reset control", async () => {
+  it("stores the choice, tracks it, and takes the visitor to that section", async () => {
     const user = userEvent.setup();
     renderSelector();
 
-    await user.click(screen.getByRole("radio", { name: /startup/i }));
+    await user.click(screen.getByRole("link", { name: /startup/i }));
 
-    expect(screen.getByRole("radio", { name: /startup/i })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByTestId("journey")).toHaveTextContent("startup");
+    expect(screen.getByRole("link", { name: /startup/i })).toHaveAttribute("aria-current", "true");
     expect(mockTrack).toHaveBeenCalledWith("journey_selected", {
       journey: "startup",
       previousJourney: null,
     });
-    expect(screen.getByRole("button", { name: /change journey/i })).toBeInTheDocument();
+    expect(mockScroll).toHaveBeenCalledWith("your-path");
   });
 
-  it("moves focus between cards with arrow keys once one is selected (Radix roving focus)", async () => {
+  it("works from the keyboard", async () => {
     const user = userEvent.setup();
     renderSelector();
 
-    await user.click(screen.getByRole("radio", { name: /startup/i }));
-    expect(screen.getByRole("radio", { name: /startup/i })).toHaveAttribute("aria-checked", "true");
+    await user.tab();
+    await user.tab();
+    await user.keyboard("{Enter}");
 
-    await user.keyboard("[ArrowRight]");
-    expect(screen.getByRole("radio", { name: /enterprise/i })).toHaveFocus();
+    expect(screen.getByTestId("journey")).toHaveTextContent("enterprise");
+    expect(mockScroll).toHaveBeenCalledWith("your-path");
   });
 
-  it("resets the journey back to null and tracks the reset", async () => {
+  it("leaves modified clicks to the browser", async () => {
     const user = userEvent.setup();
     renderSelector();
 
-    await user.click(screen.getByRole("radio", { name: /commerce/i }));
-    await user.click(screen.getByRole("button", { name: /change journey/i }));
+    await user.keyboard("{Control>}");
+    await user.click(screen.getByRole("link", { name: /commerce/i }));
+    await user.keyboard("{/Control}");
 
-    expect(mockTrack).toHaveBeenCalledWith("journey_reset", { previousJourney: "commerce" });
-    expect(screen.queryByRole("button", { name: /change journey/i })).not.toBeInTheDocument();
-    expect(screen.getByRole("radio", { name: /commerce/i })).toHaveAttribute(
-      "aria-checked",
-      "false",
-    );
+    expect(mockScroll).not.toHaveBeenCalled();
   });
 
-  it("reflects a journey already set in the store (e.g. restored from persistence)", () => {
+  it("reflects a journey already in the store", () => {
     function Harness() {
       const setJourney = useAppStore((state) => state.setJourney);
       useEffect(() => setJourney("platform"), [setJourney]);
@@ -97,9 +103,6 @@ describe("JourneySelector", () => {
       </StoreProvider>,
     );
 
-    expect(screen.getByRole("radio", { name: /platform/i })).toHaveAttribute(
-      "aria-checked",
-      "true",
-    );
+    expect(screen.getByRole("link", { name: /platform/i })).toHaveAttribute("aria-current", "true");
   });
 });

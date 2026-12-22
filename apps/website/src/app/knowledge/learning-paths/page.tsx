@@ -6,19 +6,20 @@ import { Text } from "@/components/Text";
 import { siteConfig } from "@/config/site";
 import { KnowledgeLearningPaths } from "@/features/knowledge";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 const description =
   "Structured, ordered reading journeys through the Knowledge Center, organized by who you are and what you're building.";
 
 export const metadata: Metadata = {
-  title: "Learning Paths",
+  title: "Learning paths for product teams",
   description,
   alternates: { canonical: "/knowledge/learning-paths" },
   openGraph: {
+    ...sharedOpenGraph,
     title: "Learning Paths",
     description,
     url: "/knowledge/learning-paths",
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",

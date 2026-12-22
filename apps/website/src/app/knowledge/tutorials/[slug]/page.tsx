@@ -5,6 +5,7 @@ import { Container } from "@/components/Container";
 import { siteConfig } from "@/config/site";
 import { CATEGORIES_BY_SLUG, KnowledgeTutorialDetail, TUTORIALS } from "@/features/knowledge";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 interface KnowledgeTutorialPageProps {
   params: Promise<{ slug: string }>;
@@ -29,6 +30,7 @@ export async function generateMetadata({ params }: KnowledgeTutorialPageProps): 
     description: tutorial.summary,
     alternates: { canonical: `/knowledge/tutorials/${tutorial.slug}` },
     openGraph: {
+      ...sharedOpenGraph,
       title: tutorial.title,
       description: tutorial.summary,
       url: `/knowledge/tutorials/${tutorial.slug}`,

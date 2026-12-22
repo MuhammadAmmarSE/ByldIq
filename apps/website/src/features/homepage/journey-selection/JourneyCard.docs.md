@@ -1,25 +1,15 @@
 # JourneyCard
 
-A single journey choice within `JourneySelector` — icon, title, one
-sentence, and a few example goals as chips. Not meant to be used outside a
-`RadioGroupPrimitive.Root` ancestor (it renders `RadioGroupPrimitive.Item`
-directly).
+One answer to "What are you building?": icon, title, one short line. A link,
+because choosing one goes somewhere. A compact row on phones, a card from
+`sm` up.
 
-## Props
+| Prop         | Type                         | Description                           |
+| ------------ | ---------------------------- | ------------------------------------- |
+| `journey`    | `JourneyDefinition`          | Icon, title and description.          |
+| `href`       | `string`                     | Where the card leads.                 |
+| `isSelected` | `boolean`                    | Current choice; sets `aria-current`.  |
+| `onSelect`   | `(event, journey) => void`   | Click or Enter.                       |
+| `onHover`    | `(journey: Journey) => void` | Pointer enter, for `journey_hovered`. |
 
-| Prop            | Type                         | Description                                                           |
-| --------------- | ---------------------------- | --------------------------------------------------------------------- |
-| `journey`       | `JourneyDefinition`          | Icon, title, description, and examples for one journey.               |
-| `isSelected`    | `boolean`                    | Whether this card is the current selection.                           |
-| `isAnySelected` | `boolean`                    | Whether any card is selected — de-emphasizes every non-selected card. |
-| `onHover`       | `(journey: Journey) => void` | Fired on pointer enter, for the `journey_hovered` analytics event.    |
-
-## Do
-
-- Keep the description to one sentence — the card layout has no room for
-  more, per CLAUDE.md Part 10 ("minimal text").
-
-## Don't
-
-- Don't render this outside a Radix `RadioGroup.Root` — it depends on that
-  context for its ARIA role and keyboard behavior.
+Keep the description to about six words.

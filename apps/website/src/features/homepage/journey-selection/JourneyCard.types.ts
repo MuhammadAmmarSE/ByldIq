@@ -1,12 +1,15 @@
+import type { MouseEvent } from "react";
+
 import type { Journey } from "@/types/journey";
 
 import type { JourneyDefinition } from "./data/journeys";
 
 export interface JourneyCardProps {
   journey: JourneyDefinition;
+  /** Where the card leads. */
+  href: string;
   isSelected: boolean;
-  /** True once any journey has been chosen — de-emphasizes every other card. */
-  isAnySelected: boolean;
+  onSelect?: (event: MouseEvent<HTMLAnchorElement>, journey: Journey) => void;
   onHover?: (journey: Journey) => void;
   className?: string;
 }

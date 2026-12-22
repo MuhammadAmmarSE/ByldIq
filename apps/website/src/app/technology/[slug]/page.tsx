@@ -20,6 +20,7 @@ import {
   TechnologyTradeOffExplorer,
 } from "@/features/technology";
 import { breadcrumbJsonLd, faqPageJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 interface TechnologyPageProps {
   params: Promise<{ slug: string }>;
@@ -39,19 +40,21 @@ export async function generateMetadata({ params }: TechnologyPageProps): Promise
   const technology = getTechnology(slug);
   if (!technology) return {};
 
+  const title = `When to use ${technology.name}: strengths and trade-offs`;
+
   return {
-    title: technology.name,
+    title,
     description: technology.tagline,
     alternates: { canonical: `/technology/${technology.slug}` },
     openGraph: {
-      title: technology.name,
+      ...sharedOpenGraph,
+      title,
       description: technology.tagline,
       url: `/technology/${technology.slug}`,
-      type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: technology.name,
+      title,
       description: technology.tagline,
     },
   };

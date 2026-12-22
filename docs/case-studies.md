@@ -285,9 +285,10 @@ fabricated; it should land as its own generic addition to
   (generated from the same `faqs` data the page visibly renders as an
   accordion). The facet routes and `/work` itself render `BreadcrumbList`
   only.
-- `sitemap.ts` lists `/work`, all five `/work/[slug]` routes, and every
-  industry/technology/business-problem facet route. `/work/search` is
-  deliberately excluded.
+- `sitemap.ts` lists `/work`, `/work/davinci-sphere` and all five
+  `/work/[slug]` routes. The industry, technology and business-problem
+  routes are filtered views holding one story each, so they and
+  `/work/search` are `noindex, follow` and left out.
 
 ## Accessibility
 

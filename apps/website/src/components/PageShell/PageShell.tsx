@@ -15,14 +15,14 @@ import type { PageShellProps } from "./PageShell.types";
  * `navItems` is assembled by `app/layout.tsx`, not read from `config/site`
  * directly here — see `PageShell.types.ts`.
  */
-export function PageShell({ children, navItems = [] }: PageShellProps) {
+export function PageShell({ children, navItems = [], footerColumns }: PageShellProps) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   return (
     <>
       <Navbar items={navItems} onMobileMenuToggle={() => setMobileNavOpen(true)} />
       <main className="flex flex-1 flex-col pb-20 lg:pb-0">{children}</main>
-      <Footer />
+      <Footer columns={footerColumns} />
       <MobileNav items={navItems} open={mobileNavOpen} onOpenChange={setMobileNavOpen} />
     </>
   );

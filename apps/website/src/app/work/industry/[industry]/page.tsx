@@ -6,6 +6,7 @@ import { siteConfig } from "@/config/site";
 import { INDUSTRIES, WorkExplorer } from "@/features/case-studies";
 import { ScrollDepthTracker } from "@/features/homepage/shared";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 interface IndustryWorkPageProps {
   params: Promise<{ industry: string }>;
@@ -31,11 +32,13 @@ export async function generateMetadata({ params }: IndustryWorkPageProps): Promi
     title: `${industry.label} case studies`,
     description,
     alternates: { canonical: `/work/industry/${industry.slug}` },
+    // A filtered view of /work with one or two stories: not a page to rank.
+    robots: { index: false, follow: true },
     openGraph: {
+      ...sharedOpenGraph,
       title: `${industry.label} case studies`,
       description,
       url: `/work/industry/${industry.slug}`,
-      type: "website",
     },
     twitter: {
       card: "summary_large_image",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Send } from "lucide-react";
 
 import { Button } from "@/components/Button";
@@ -34,18 +34,48 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   },
 ];
 
-const CANNED_REPLY =
-  "Based on your workspace's knowledge base, here's what I found — let me know if you'd like more detail.";
+/** Sample questions with their answers; `match` also catches the same question typed another way. */
+const SAMPLE_ANSWERS = [
+  {
+    question: "Which plan am I on?",
+    match: /plan|tier|subscription/i,
+    answer: "You're on Growth: 10,000 API calls a month, billed on the 1st.",
+  },
+  {
+    question: "How do I add a teammate?",
+    match: /team|invite|user|member/i,
+    answer: "Open Settings, then Team, and choose Invite. They get an email with a sign-in link.",
+  },
+  {
+    question: "Can I talk to a person?",
+    match: /person|human|agent|support|call/i,
+    answer: "Yes. I've passed this chat to the support team, so you won't have to repeat yourself.",
+  },
+];
+
+const UNKNOWN_ANSWER =
+  "I only know a few sample answers in this demo. Try one of the questions below.";
+
+function answerFor(question: string) {
+  return SAMPLE_ANSWERS.find(({ match }) => match.test(question))?.answer ?? UNKNOWN_ANSWER;
+}
 
 /** Northwind AI's support workspace — a real, working chat over mock data (CLAUDE.md Part 14). */
 export function AiWorkspacePod({ onInteraction }: AiWorkspacePodProps) {
   const [messages, setMessages] = useState(INITIAL_MESSAGES);
   const [draft, setDraft] = useState("");
   const [isThinking, setIsThinking] = useState(false);
+  const listRef = useRef<HTMLDivElement>(null);
 
-  function handleSend() {
-    const trimmed = draft.trim();
-    if (!trimmed) return;
+  // Keep the newest message in view, inside the chat only.
+  useEffect(() => {
+    const list = listRef.current;
+    if (list) list.scrollTop = list.scrollHeight;
+  }, [messages, isThinking]);
+
+  function handleSend(question: string) {
+    const trimmed = question.trim();
+    if (!trimmed || isThinking) return;
 
     setMessages((current) => [
       ...current,
@@ -58,18 +88,24 @@ export function AiWorkspacePod({ onInteraction }: AiWorkspacePodProps) {
     setTimeout(() => {
       setMessages((current) => [
         ...current,
-        { id: crypto.randomUUID(), role: "assistant", content: CANNED_REPLY },
+        { id: crypto.randomUUID(), role: "assistant", content: answerFor(trimmed) },
       ]);
       setIsThinking(false);
     }, 900);
   }
 
   return (
-    <Card className="flex h-[420px] flex-col">
+    <Card className="flex h-[27rem] flex-col">
       <Card.Header>
         <p className="text-foreground font-medium">Northwind AI — Support Workspace</p>
       </Card.Header>
-      <Card.Content className="flex flex-1 flex-col gap-3 overflow-y-auto">
+      <div
+        ref={listRef}
+        role="log"
+        aria-label="Conversation"
+        tabIndex={0}
+        className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-6 pb-4"
+      >
         {messages.map((message) => (
           <div
             key={message.id}
@@ -88,18 +124,25 @@ export function AiWorkspacePod({ onInteraction }: AiWorkspacePodProps) {
             Thinking…
           </div>
         )}
-      </Card.Content>
-      <Card.Footer>
+      </div>
+      <div className="flex flex-wrap gap-2 px-6 pb-4">
+        {SAMPLE_ANSWERS.map(({ question }) => (
+          <Button key={question} size="sm" variant="outline" onClick={() => handleSend(question)}>
+            {question}
+          </Button>
+        ))}
+      </div>
+      <Card.Footer className="p-4">
         <Input
           aria-label="Ask the assistant"
           placeholder="Ask a question..."
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={(event) => {
-            if (event.key === "Enter") handleSend();
+            if (event.key === "Enter") handleSend(draft);
           }}
         />
-        <Button size="icon" aria-label="Send message" onClick={handleSend}>
+        <Button size="icon" aria-label="Send message" onClick={() => handleSend(draft)}>
           <Icon icon={Send} size="sm" />
         </Button>
       </Card.Footer>

@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
 
 import "./globals.css";
+import type { FooterColumn } from "@/components/Footer";
 import { PageShell } from "@/components/PageShell";
 import { primaryNav, siteConfig } from "@/config/site";
-import { CASE_STUDIES, FICTIONAL_COMPANIES } from "@/features/case-studies";
-import { POPULATED_CATEGORIES as KNOWLEDGE_CATEGORIES } from "@/features/knowledge";
-import { SOLUTIONS } from "@/features/solutions";
-import { TECHNOLOGIES } from "@/features/technology";
+// From each feature's data file, not its index: this layout is on every
+// page, and an index also brings that feature's interactive components, with
+// all their articles and case studies, into every visitor's download
+// (it was 438 KB of script).
+import { CASE_STUDIES } from "@/features/case-studies/data/case-studies";
+import { FICTIONAL_COMPANIES } from "@/features/case-studies/data/fictional-companies";
+import { DAVINCI_SPHERE } from "@/features/davinci-sphere/data/davinci-sphere";
+import { POPULATED_CATEGORIES as KNOWLEDGE_CATEGORIES } from "@/features/knowledge/data/facets";
+import { SOLUTIONS } from "@/features/solutions/data/solutions";
+import { TECHNOLOGIES } from "@/features/technology/data/technologies";
 import { fontVariables } from "@/lib/fonts";
 import { jsonLdScriptProps, organizationJsonLd } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 import { AppProviders } from "@/providers/AppProviders";
 import type { NavItem } from "@/types/navigation";
 
@@ -41,10 +49,13 @@ const navItems: NavItem[] = [
   {
     label: "Work",
     href: "/work",
-    children: CASE_STUDIES.map((caseStudy) => ({
-      label: COMPANIES_BY_ID.get(caseStudy.companyId)?.name ?? caseStudy.headline,
-      href: `/work/${caseStudy.slug}`,
-    })),
+    children: [
+      { label: DAVINCI_SPHERE.name, href: DAVINCI_SPHERE.path },
+      ...CASE_STUDIES.map((caseStudy) => ({
+        label: COMPANIES_BY_ID.get(caseStudy.companyId)?.name ?? caseStudy.headline,
+        href: `/work/${caseStudy.slug}`,
+      })),
+    ],
   },
   {
     label: "Technology",
@@ -69,10 +80,39 @@ const navItems: NavItem[] = [
   ...primaryNav,
 ];
 
-const description =
-  "Byld IQ is an Intelligent Product Engineering Company. We partner with founders and " +
-  "enterprises to engineer digital products that create measurable business value — " +
-  "combining product strategy, design, engineering, and AI into one process.";
+/**
+ * CLAUDE.md Part 8: "Footer is a navigation hub." Every page links to the
+ * main ones from here, so nothing depends on the menu's dropdowns alone.
+ */
+const footerColumns: FooterColumn[] = [
+  {
+    heading: "Solutions",
+    items: SOLUTIONS.map((solution) => ({
+      label: solution.navLabel,
+      href: `/solutions/${solution.slug}`,
+    })),
+  },
+  {
+    heading: "Learn",
+    items: [
+      { label: "Knowledge Center", href: "/knowledge" },
+      { label: "Learning paths", href: "/knowledge/learning-paths" },
+      { label: "Playbooks", href: "/knowledge/playbooks" },
+      { label: "Tutorials", href: "/knowledge/tutorials" },
+      { label: "Technology guides", href: "/technology" },
+      { label: "Compare technologies", href: "/technology/compare" },
+    ],
+  },
+  {
+    heading: "Company",
+    items: [
+      { label: "About", href: "/about" },
+      { label: "Our work", href: "/work" },
+      { label: DAVINCI_SPHERE.name, href: DAVINCI_SPHERE.path },
+      { label: "Plan your product", href: "/buildpath" },
+    ],
+  },
+];
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -80,22 +120,18 @@ export const metadata: Metadata = {
     default: siteConfig.name,
     template: `%s | ${siteConfig.name}`,
   },
-  description,
-  alternates: {
-    canonical: siteConfig.url,
-  },
+  description: siteConfig.description,
+  // No `alternates.canonical` here: a page without its own would inherit
+  // it and tell search engines it is a copy of the homepage.
   openGraph: {
-    type: "website",
-    url: siteConfig.url,
-    siteName: siteConfig.name,
+    ...sharedOpenGraph,
     title: siteConfig.name,
-    description,
-    locale: siteConfig.locale,
+    description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.name,
-    description,
+    description: siteConfig.description,
   },
 };
 
@@ -105,7 +141,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="flex min-h-full flex-col antialiased">
         <script {...jsonLdScriptProps(organizationJsonLd())} />
         <AppProviders>
-          <PageShell navItems={navItems}>{children}</PageShell>
+          <PageShell navItems={navItems} footerColumns={footerColumns}>
+            {children}
+          </PageShell>
         </AppProviders>
       </body>
     </html>

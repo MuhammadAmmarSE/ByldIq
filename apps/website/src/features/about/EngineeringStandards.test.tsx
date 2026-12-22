@@ -30,19 +30,6 @@ describe("EngineeringStandards", () => {
     expect(container.querySelector("#engineering-standards")).toBeInTheDocument();
   });
 
-  it("links to the homepage's Engineering Excellence section, and tracks the click", async () => {
-    const user = userEvent.setup();
-    render(<EngineeringStandards />);
-
-    const link = screen.getByRole("link", { name: "See it in practice" });
-    expect(link).toHaveAttribute("href", "/#engineering-excellence");
-
-    await user.click(link);
-    expect(mockTrack).toHaveBeenCalledWith("about_cta_selected", {
-      cta: "engineering-excellence",
-    });
-  });
-
   it("tracks about_engineering_principle_viewed on hover", async () => {
     const user = userEvent.setup();
     render(<EngineeringStandards />);

@@ -16,9 +16,8 @@ export function jsonLdScriptProps(data: Record<string, unknown>) {
 }
 
 /**
- * Minimal Organization schema from structural site config only — no
- * marketing copy (logo, description, sameAs social links) is invented here;
- * add those fields when the brand assets/content exist to back them.
+ * Organization schema from site config. `logo` and `sameAs` (social links)
+ * are left out until an official logo file and real profiles exist.
  */
 export function organizationJsonLd() {
   return {
@@ -26,6 +25,33 @@ export function organizationJsonLd() {
     "@type": "Organization",
     name: siteConfig.name,
     url: siteConfig.url,
+    description: siteConfig.description,
+  };
+}
+
+/** WebSite schema for the homepage — tells search engines which name to show for the site. */
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    alternateName: "ByldIQ",
+    url: siteConfig.url,
+    description: siteConfig.description,
+  };
+}
+
+/** SoftwareApplication schema for a product Byld IQ makes. */
+export function softwareJsonLd(product: { name: string; description: string; url: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: product.name,
+    description: product.description,
+    url: product.url,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    creator: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
   };
 }
 

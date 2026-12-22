@@ -46,38 +46,34 @@ describe("ConversionExperience", () => {
     mockPush.mockClear();
   });
 
-  it("reveals the calendar preview after choosing Book Discovery", async () => {
+  it("starts BuildPath from the recommended card", async () => {
     const user = userEvent.setup();
     renderConversionExperience();
 
-    expect(screen.queryByText(/discovery call — 30 minutes/i)).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Start planning" }));
 
-    await user.click(screen.getByRole("button", { name: "View availability" }));
-
-    expect(screen.getByText(/discovery call — 30 minutes/i)).toBeInTheDocument();
-    expect(mockTrack).toHaveBeenCalledWith(
-      "conversion_decision_selected",
-      expect.objectContaining({ decision: "book-discovery" }),
-    );
-  });
-
-  it("navigates to /buildpath when Use BuildPath is chosen", async () => {
-    const user = userEvent.setup();
-    renderConversionExperience();
-
-    await user.click(screen.getByRole("button", { name: "Start BuildPath" }));
     expect(mockPush).toHaveBeenCalledWith("/buildpath");
+    expect(mockTrack).toHaveBeenCalledWith("conversion_decision_selected", {
+      decision: "buildpath",
+      wasRecommended: true,
+    });
   });
 
-  it("navigates to /knowledge when Explore Knowledge is chosen", async () => {
+  it("goes to Davinci Sphere", async () => {
     const user = userEvent.setup();
     renderConversionExperience();
 
-    await user.click(screen.getByRole("button", { name: "Browse guides" }));
-    expect(mockPush).toHaveBeenCalledWith("/knowledge");
+    await user.click(screen.getByRole("button", { name: "See Davinci Sphere" }));
+    expect(mockPush).toHaveBeenCalledWith("/work/davinci-sphere");
   });
 
-  it("opens the AI companion when Talk to Byld is chosen", async () => {
+  it("offers nothing that can't be delivered yet: no booking, no newsletter", () => {
+    renderConversionExperience();
+    expect(screen.queryByText(/discovery call|availability/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+  });
+
+  it("opens the AI companion when Ask Byld is chosen", async () => {
     const user = userEvent.setup();
 
     function Harness() {
@@ -100,7 +96,7 @@ describe("ConversionExperience", () => {
       </StoreProvider>,
     );
 
-    await user.click(screen.getByRole("button", { name: "Open Byld" }));
+    await user.click(screen.getByRole("button", { name: "Ask a question" }));
     expect(screen.getByTestId("ai-open-state")).toHaveTextContent("open");
   });
 
@@ -127,16 +123,8 @@ describe("ConversionExperience", () => {
       </StoreProvider>,
     );
 
-    await user.click(screen.getByRole("button", { name: "Start BuildPath" }));
-    expect(screen.getByTestId("cta-history")).toHaveTextContent("Use BuildPath");
-  });
-
-  it("shows a toast explaining resources aren't published yet", async () => {
-    const user = userEvent.setup();
-    renderConversionExperience();
-
-    await user.click(screen.getByRole("button", { name: "Get resources" }));
-    expect(await screen.findByText(/resources are coming soon/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Start planning" }));
+    expect(screen.getByTestId("cta-history")).toHaveTextContent("Plan your product");
   });
 
   it("expands an FAQ answer on click", async () => {
@@ -145,16 +133,5 @@ describe("ConversionExperience", () => {
 
     await user.click(screen.getByRole("button", { name: "Can you sign an NDA?" }));
     expect(screen.getByText(/happy to sign one/i)).toBeInTheDocument();
-  });
-
-  it("submits the newsletter form and shows a success state", async () => {
-    const user = userEvent.setup();
-    renderConversionExperience();
-
-    await user.type(screen.getByLabelText("Email address"), "founder@example.com");
-    await user.click(screen.getByRole("button", { name: "Subscribe" }));
-
-    expect(screen.getByText(/you're subscribed/i)).toBeInTheDocument();
-    expect(mockTrack).toHaveBeenCalledWith("conversion_newsletter_submitted", {});
   });
 });

@@ -6,19 +6,20 @@ import { Text } from "@/components/Text";
 import { siteConfig } from "@/config/site";
 import { KnowledgePlaybooks } from "@/features/knowledge";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 const description =
   "Practical, checklist-style guides product teams can put into practice immediately — not theory, a sequence of steps.";
 
 export const metadata: Metadata = {
-  title: "Playbooks",
+  title: "Engineering playbooks and checklists",
   description,
   alternates: { canonical: "/knowledge/playbooks" },
   openGraph: {
+    ...sharedOpenGraph,
     title: "Playbooks",
     description,
     url: "/knowledge/playbooks",
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",

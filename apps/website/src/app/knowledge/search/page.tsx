@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   title: "Search the Knowledge Center",
   description: "Search Byld IQ's Knowledge Center by topic, technology, or question.",
   alternates: { canonical: "/knowledge/search" },
+  // Nothing of its own to rank, but its links still count.
+  robots: { index: false, follow: true },
 };
 
 /**

@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   description:
     "Search Byld IQ's engineering case study library by industry, technology, or business challenge.",
   alternates: { canonical: "/work/search" },
+  // Nothing of its own to rank, but its links still count.
+  robots: { index: false, follow: true },
 };
 
 /**

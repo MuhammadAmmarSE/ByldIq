@@ -3,18 +3,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 const SECTION_IDS = [
   "journey-selection",
-  "adaptive-hero",
-  "problem-statement",
-  "what-we-build",
-  "technology-ecosystem",
-  "product-thinking",
-  "proof-engine",
-  "social-proof",
-  "product-showcase",
-  "engineering-excellence",
-  "ai-companion-highlight",
+  "your-path",
+  "our-work",
   "buildpath-preview",
-  "knowledge-center",
   "conversion-experience",
 ];
 
@@ -68,17 +59,63 @@ test.describe("Homepage", () => {
     expect(consoleErrors).toEqual([]);
   });
 
-  test("selecting a journey personalizes the hero instantly", async ({ page }) => {
-    await expect(
-      page.getByRole("heading", { name: "Engineer products that create measurable value." }),
-    ).toBeVisible();
+  test("choosing what you're building takes you to a working demo of it", async ({ page }) => {
+    await page
+      .locator("#journey-selection")
+      .getByRole("link", { name: /^Commerce/ })
+      .click();
 
-    await page.getByRole("radio", { name: "Startup" }).click();
+    const section = page.locator("#your-path");
+    await expect(section).toBeFocused();
+    await expect(section).toBeInViewport({ ratio: 0.5 });
+    await expect(page).toHaveURL(/#your-path$/);
+    await expect(section.getByRole("tab", { name: "Commerce" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
 
-    await expect(
-      page.getByRole("heading", { name: "Build products investors believe in." }),
-    ).toBeVisible();
-    await expect(page.getByRole("button", { name: "Change journey" })).toBeVisible();
+    await section.getByRole("button", { name: "Amount" }).click();
+    await expect(section.locator("tbody tr").first()).toContainText("$19.99");
+
+    // The choice carries on down the page and into BuildPath.
+    await expect(page.getByRole("link", { name: "Get my full roadmap" })).toHaveAttribute(
+      "href",
+      "/buildpath?solution=commerce",
+    );
+    await section.getByRole("link", { name: "Plan my product" }).click();
+    await expect(page).toHaveURL(/\/buildpath\?solution=commerce$/);
+  });
+
+  test("the back button returns to the choice after a card is clicked", async ({ page }) => {
+    await page
+      .locator("#journey-selection")
+      .getByRole("link", { name: /^Startup/ })
+      .click();
+    await expect(page).toHaveURL(/#your-path$/);
+
+    await page.goBack();
+    await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
+  });
+
+  test("shows real Davinci Sphere screens and links to it", async ({ page }) => {
+    const work = page.locator("#our-work");
+    await work.getByRole("tab", { name: /Mobile app/ }).click();
+    const screen = work.getByRole("img", { name: /phone app/ });
+    await expect(screen).toBeVisible();
+    await expect
+      .poll(() => screen.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
+    await expect(work.getByRole("link", { name: /Visit davincisphere\.com/ })).toHaveAttribute(
+      "href",
+      "https://davincisphere.com",
+    );
+  });
+
+  test("stays short: one line of thought, not a brochure", async ({ page }) => {
+    const words = await page
+      .locator("main")
+      .evaluate((main) => (main.textContent ?? "").trim().split(/\s+/).length);
+    expect(words).toBeLessThan(700);
   });
 
   test("opens the Byld AI Companion from the floating trigger", async ({ page }) => {
@@ -97,16 +134,10 @@ test.describe("Homepage", () => {
   });
 
   test("has no automatically detectable accessibility violations", async ({ page }) => {
-    // Journey Selection's cards and the hero's staggered content both fade
-    // in on load (CLAUDE.md Part 6: reduced motion "replaces movement with
-    // opacity," it doesn't remove the fade outright) — scanning before
-    // those settle catches a genuinely transient, sub-second low-contrast
-    // frame rather than a real defect. The hero's trust indicators are the
-    // last item in its stagger sequence, so wait for those specifically —
-    // on the animated wrapper itself, since a child's own computed
-    // `opacity` doesn't reflect an ancestor's animated opacity.
-    const trustIndicators = page.getByText("Long-Term Partnership").locator("xpath=..");
-    await expect(trustIndicators).toHaveCSS("opacity", "1");
+    // The demo fades in; scanning before it settles would catch a
+    // sub-second low-contrast frame rather than a real defect.
+    const demo = page.locator("#your-path [role=tabpanel] > div");
+    await expect(demo.first()).toHaveCSS("opacity", "1");
 
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "best-practice"])

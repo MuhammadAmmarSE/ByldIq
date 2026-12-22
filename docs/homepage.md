@@ -1,90 +1,83 @@
-# Homepage (Milestone 3 + Milestone 9)
+# Homepage
 
-This document covers `apps/website/src/app/page.tsx` and everything it
-composes: the original eleven homepage modules from CLAUDE.md Part 9
-(Milestone 3), plus five additional sections Milestone 9's homepage
-audit found genuinely missing against that spec (Problem Statement,
-What We Build, Technology Ecosystem, Social Proof, AI Companion
-Highlight — see "Milestone 9 additions," below). It assumes
-`docs/architecture.md` (the general layering contract) and CLAUDE.md
-Parts 9–19 (the modules' product spec) as background, and focuses on
-what's specific to these milestones: composition, state, rendering,
-motion, and — importantly — where scope deliberately ends.
+This document covers `apps/website/src/app/page.tsx` and what it composes.
+It assumes `docs/architecture.md` (the layering contract) and CLAUDE.md
+Parts 9–19 (the product spec) as background.
 
-## Component hierarchy
+## One line of thought
+
+The homepage asks one question and leads from the answer to a next step.
+Each section has one job and hands over to the one below it:
 
 ```
 app/page.tsx                          Server Component — composition root
-├── ArrivalExperience                 fixed overlay, unmounts itself
+├── ArrivalExperience                 fixed overlay, first visit only
 ├── ScrollDepthTracker                client boundary for useScrollDepth()
-├── ScrollIndicator                   fixed "scroll for more" affordance
-└── HomepageSection × 14              <section id="…"> + Container + section_viewed analytics + currentSection sync
-    ├── #journey-selection      → JourneySelector (owns the page's h1)
-    ├── #adaptive-hero          → AdaptiveHero
-    ├── #problem-statement      → ProblemStatement            (M9)
-    ├── #what-we-build          → WhatWeBuild                 (M9)
-    ├── #technology-ecosystem   → TechnologyEcosystem         (M9)
-    ├── #product-thinking       → ProductThinkingTimeline
-    ├── #proof-engine           → ProofEngine
-    ├── #social-proof           → SocialProof                 (M9)
-    ├── #product-showcase       → ProductShowcase
-    ├── #engineering-excellence → EngineeringExcellenceEngine
-    ├── #ai-companion-highlight → AiCompanionHighlight        (M9)
-    ├── #buildpath-preview      → BuildPathPreview
-    ├── #knowledge-center       → KnowledgeCenterPreview
-    └── #conversion-experience  → ConversionExperience
+└── HomepageSection × 5               <section id="…"> + Container + analytics
+    ├── #journey-selection      → JourneySelector       choose (owns the h1)
+    ├── #your-path              → AdaptiveHero          try a working demo of it
+    ├── #our-work               → OurWork               see a real product: Davinci Sphere
+    ├── #buildpath-preview      → BuildPathPreview      see how it would start
+    └── #conversion-experience  → ConversionExperience  take the next step
 ```
 
-Each module lives in its own `features/homepage/<module>/` folder with
-the same per-component contract as `components/` (CLAUDE.md Part 27):
-`Name.tsx`, `.types.ts`, `.test.tsx`, `.stories.tsx`, `.docs.md`,
-`index.ts`. A `features/homepage/shared/` folder holds what every module
-needs: `HomepageSection`, `useJourneyContent`, `useScrollDepth` /
-`ScrollDepthTracker`, `useSectionAnalytics`, `useCurrentSectionSync`, and
-the shared `FICTIONAL_COMPANIES` roster (see "Fictional data," below).
-Each module's own `.docs.md` is the source of truth for that module's
-specific decisions; this file only covers what's cross-cutting.
+- **A choice always goes somewhere.** The five cards are links to
+  `#your-path`; `scrollToSection()` (`utils/`) adds the glide, the focus
+  move and the address. Without JavaScript the plain anchor still works.
+- **The choice carries on.** It sets the stored `journey`, which picks the
+  demo, the BuildPath goal and the recommended next step. Every "Plan my
+  product" link passes `?solution=`, so BuildPath doesn't ask again.
+- **Show, don't describe.** Keep the page under about 700 words of markup
+  text (`e2e/homepage.spec.ts` checks it). Depth belongs on its own page.
+- **Nothing that can't be delivered.** No booking, newsletter or download
+  until something real receives it.
 
-**The Byld AI Companion's conversation panel isn't one of the sections
-above.** `AiCompanionProvider` is mounted once in `AppProviders` — not
-per-route — so the floating trigger and panel are available everywhere,
-not just the homepage. `#ai-companion-highlight` is an inline preview
-and a second entry point into that same panel, not a duplicate
-companion — see its own `.docs.md`.
+### What was removed, and where it lives now
 
-## Milestone 9 additions
+The page used to have fourteen sections (about 2,400 words, 19 screens on a
+desktop and 34 on a phone). These left it; their modules are still in
+`features/homepage/` with their tests and stories:
 
-Milestone 9 audited the built (Milestone 3) homepage against CLAUDE.md
-Part 9's full module list and found seven genuine gaps, each closed by
-reusing an existing real dataset/platform rather than inventing a
-parallel one:
+| Section                                           | Now                                                     |
+| ------------------------------------------------- | ------------------------------------------------------- |
+| Problem Statement                                 | not shown                                               |
+| What We Build                                     | `/solutions`, the menu, the footer                      |
+| Technology Ecosystem                              | `/technology`                                           |
+| Product Thinking timeline, Engineering Excellence | `/about` covers both topics                             |
+| Proof Engine                                      | `/work`; its cards are still used across the site       |
+| Social Proof                                      | not shown: the quotes and companies are fictional       |
+| Product Showcase                                  | five of its demos are in `#your-path`                   |
+| AI Companion Highlight                            | the floating button, and "Ask Byld" in the last section |
+| Knowledge Center preview                          | `/knowledge`                                            |
 
-- **Hero animation primitives** (`ParticleField`, `LightSweep`,
-  `useMouseParallax`, composed in `adaptive-hero/HeroBackdrop`) — the
-  hero's background was static; the spec calls for particles, parallax,
-  and light sweeps.
-- **`#problem-statement`** — real, cited industry statistics (McKinsey
-  & Company / University of Oxford research), not invented numbers.
-- **`#what-we-build`** — reuses the real `SOLUTIONS` dataset
-  (`@/features/solutions`, Milestone 4) instead of the spec's seven
-  fictional service categories, which map onto no real page.
-- **`#technology-ecosystem`** — reuses the real `TECHNOLOGIES`/
-  `POPULATED_CATEGORIES` dataset and `TechnologyCard`/`TechnologyGrid`
-  (`@/features/technology`, Milestone 6), Chip-filtered by category.
-- **`#ai-companion-highlight`** — an inline transcript built from the
-  real response engine (`GREETINGS.default`, `RESPONSES.ai`), plus a
-  second `useAiCompanion().open()` entry point — not fabricated demo
-  copy or a second companion instance.
-- **`#social-proof`** — testimonials (`@/features/case-studies/data/testimonials.ts`)
-  grounded in real case-study outcomes; explicitly skips the spec's
-  "years-of-experience stats" since `case-studies.ts` itself documents
-  that Byld IQ has no real client history yet (see "Fictional data,"
-  below).
-- **AI context-awareness** — `currentSection`, `recentlyViewed`, and
-  `ctaHistory` added to `ai-companion-store`, feeding a more specific
-  greeting and a contextual fallback reply. See
-  `features/homepage/ai-companion/AiCompanion.docs.md`'s "Context
-  awareness" section.
+## Davinci Sphere
+
+`features/davinci-sphere/` holds Byld IQ's own product: `OurWork` (homepage
+and `/work`), `DavinciSphereScreens` (the screen switcher) and the copy in
+`data/davinci-sphere.ts`. Everything restates what davincisphere.com says
+publicly. The screens in `public/work/davinci-sphere/` are that site's own,
+from its demo store. `/work/davinci-sphere` is a page of its own rather
+than a `CASE_STUDIES` entry, because that template needs client metrics
+and a client quote.
+
+## Search engines
+
+`e2e/seo.spec.ts` reads every page in the sitemap the way a crawler
+without JavaScript does, and fails on a missing or repeated title, a wrong
+canonical, a missing picture, an empty `<main>`, or any `localhost` address.
+
+- **Address:** `lib/env.ts` never lets a production build use localhost.
+- **Canonicals:** each page sets its own. The root layout has none, since
+  every page without one would inherit it and point at the homepage.
+- **Sharing:** spread `sharedOpenGraph` (`lib/metadata.ts`) into a page's
+  `openGraph`; Next.js replaces the parent's instead of merging it.
+- **No root `loading.tsx`:** React sends a large page inside a loading
+  boundary after `</main>` in a hidden block, so anything that doesn't run
+  JavaScript sees only the grey placeholder. Add one to a slow route only.
+- **`htmlLimitedBots: /.*/`** (`next.config.ts`) keeps the title and
+  description in `<head>` on dynamic pages.
+- **Imports in `app/layout.tsx`** come from data files, not feature
+  indexes: an index put 438 KB of script on every page.
 
 ## State management
 
@@ -109,8 +102,7 @@ parallel one:
   (recorded from the hero and Conversion Experience's decision cards) —
   see `features/homepage/ai-companion/AiCompanion.docs.md`.
 - **Local component state** — everything else (BuildPath preview's
-  selected goal, the newsletter form's draft value, which FAQ is
-  expanded) is plain `useState`, per `docs/architecture.md`'s "state
+  selected goal, which FAQ is expanded, each demo's own data) is plain `useState`, per `docs/architecture.md`'s "state
   belongs as close as possible to where it's used."
 
 ## Rendering strategy
@@ -142,34 +134,27 @@ mounts the hook and renders `null`.
 Three animation patterns cover the entire homepage:
 
 1. **`Reveal`** (`components/Reveal`) — scroll-triggered fade + slide-up,
-   `whileInView`, fires once. Used by Journey Selection's five cards
-   (staggered via a `delay` prop).
+   `whileInView`, fires once. Not used above the fold: Journey
+   Selection is what visitors wait for, so it's simply there.
 2. **`staggerContainer` / `staggerItem`** (`lib/motion-variants.ts`) — for
    content that should animate in together on mount (not scroll-tied),
-   e.g. the Adaptive Hero's headline → copy → CTAs → trust indicators.
-   Re-keyed on `journey` so switching journeys replays the sequence.
+   e.g. on the solution pages. The Adaptive Hero fades each journey in
+   as one piece.
 3. **The Arrival Experience's own stage timeline** (`useArrivalSequence`)
    — a bespoke `setTimeout`-driven sequence, not a Motion variant, since
    it needs to coordinate multiple sequential reveals (outline → fill →
    tagline → navigation) against a fixed budget (CLAUDE.md Part 9: under
    2 seconds).
-4. **The Adaptive Hero's background primitives** (`HeroBackdrop`,
-   Milestone 9) — `useMouseParallax` (`useMotionValue`/`useSpring`,
-   pointer-driven, desktop only), `ParticleField` (deterministic
-   golden-angle-spiral positions, not `Math.random()`, to stay
-   SSR-hydration-safe), and `LightSweep` (a paused, repeating diagonal
-   beam). All three render `null` under reduced motion rather than a
-   static fallback.
 
-All four respect `prefers-reduced-motion` — Motion-based ones
+All three respect `prefers-reduced-motion` — Motion-based ones
 automatically via `MotionProvider`'s `reducedMotion="user"`, the Arrival
 Experience via its own `skipIntro` check. Per CLAUDE.md Part 6 ("replace
 movement with opacity" — not remove animation outright), reduced motion
 still allows opacity fades; only translation/scale is suppressed. This
 matters for a11y testing: a scan taken mid-fade can catch a genuinely
 transient, sub-second low-contrast frame that isn't a real defect (see
-`e2e/homepage.spec.ts`'s accessibility test, which waits for the hero's
-last stagger item to finish before scanning).
+`e2e/homepage.spec.ts`'s accessibility test, which waits for the demo to
+finish fading in before scanning).
 
 **Bug found and fixed during this milestone:** `useReducedMotion` always
 reports `false` during SSR/hydration (its `getServerSnapshot`), so a
@@ -208,12 +193,11 @@ branch), with a regression test covering the flip-after-mount case.
   not instead of, the per-component Storybook a11y gate
   (`docs/architecture.md`'s "primary accessibility gate") every module
   already passes in isolation.
-- **Lighthouse (desktop, local run via `@lhci/cli`):** Performance 99,
-  Accessibility 100, Best Practices 100, SEO 91 — all clear
-  `.lighthouserc.json`'s thresholds. The one sub-100 SEO audit ("Document
-  does not have a meta description") is a false positive: the built
-  page's HTML has exactly one, correctly populated
-  `<meta name="description">` tag, confirmed by direct inspection.
+- **Lighthouse (mobile, simulated slow phone, local production build):**
+  Performance 82, Accessibility 100, Best Practices 100, SEO 100. An
+  earlier version of this page dismissed "Document does not have a meta
+  description" as a false positive. It was real: the tag was streamed into
+  the body (see "Search engines", above).
 
 ## Fictional data
 
@@ -226,23 +210,15 @@ fabrication contained and consistent:
 - **`FICTIONAL_COMPANIES`** (`features/case-studies/data/`) — one roster
   of clearly-fictional companies (Fieldnote, Atlas Logistics, Nova
   Commerce, Northwind AI, Harborline Cloud, Acme Health), reused by the
-  Proof Engine's and Social Proof's case studies and the Product
-  Showcase's experience pods, so the same fictional client doesn't
+  case studies under `/work` and the demos in `#your-path`, so the same fictional client doesn't
   accidentally get contradictory details in two places.
-- **`TESTIMONIALS`** (`features/case-studies/data/testimonials.ts`,
-  Milestone 9) — three testimonials, one per company with a real case
-  study, each quote grounded in that case study's actual `outcome`/
-  `metrics` rather than generic praise, cross-referenced against
-  `CASE_STUDIES`/`FICTIONAL_COMPANIES` in its own test. Deliberately
-  does _not_ include a business-age or client-count stat — see
-  `SocialProof.docs.md`.
-- **`KNOWLEDGE_ARTICLES`** (`features/knowledge/data/`, reused here by the
-  homepage's Knowledge Center Preview) — separate, local typed data,
+- **`TESTIMONIALS`** (`features/case-studies/data/testimonials.ts`) —
+  invented quotes from invented people. No longer on the homepage: next to
+  the heading "What clients say" they read as real endorsements. Don't
+  bring them back; use real ones.
+- **`KNOWLEDGE_ARTICLES`** (`features/knowledge/data/`) — local typed data,
   deliberately _not_ wired to the `content-collections` MDX pipeline (see
   "Scope boundaries," below).
-- The Adaptive Hero's `trustIndicators` are qualitative capability labels
-  ("Product Strategy," "Long-Term Partnership"), not statistics — there's
-  no client history to substantiate a number yet.
 
 ## Scope boundaries
 
@@ -255,10 +231,10 @@ but neither has a backend yet... Both say so in their own copy"):
 | What looks real                                      | What it actually is                                                                                                                                                                                       |
 | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Byld AI Companion conversation                       | Keyword-regex intent matching (`engine/intents.ts`) against a fixed response table (`engine/responses.ts`) — **not** a live LLM. "Thinking…" is a fixed `setTimeout` delay, not token streaming.          |
-| Calendar slot picker (Conversion Experience)         | Renders real availability UI and a real toast on selection; no booking system behind it.                                                                                                                  |
-| Newsletter signup                                    | Real form state and a real success message; no email service behind it.                                                                                                                                   |
+| Calendar slot picker (solution pages only)           | Says "we'll follow up by email" but never asks for an address and sends nothing. Replace it with a real booking link.                                                                                     |
+| Newsletter signup (Knowledge Center only)            | Says "subscribed" but the address goes nowhere. Connect an email service or remove it.                                                                                                                    |
 | `/buildpath` and `/knowledge` routes                 | Real, minimal Next.js pages (with real `generateMetadata`/`generateStaticParams`) rather than modals or dead links — but a teaser of the full CLAUDE.md Part 17/18 products, not the products themselves. |
-| Product Showcase's seven "experience pods"           | Genuinely interactive mini-dashboards over local mock state (filtering, sorting, tab switching all work) — not screenshots, but also not connected to any real data source.                               |
+| The five demos in `#your-path`                       | Working mini-products over local made-up data, labeled as such on the page.                                                                                                                               |
 | Knowledge Center articles, Proof Engine case studies | Local typed data (see "Fictional data," above), not a CMS.                                                                                                                                                |
 
 None of this is a shortcut taken silently — every one of these decisions
@@ -275,5 +251,6 @@ real API call would need).
   stories pass the same axe gate as every design-system primitive.
 - **E2E** (`e2e/homepage.spec.ts`, `e2e/not-found.spec.ts`, Playwright):
   the real composed page — arrival skip, every section rendering in
-  order, journey-driven personalization, opening the AI Companion, theme
-  switching, and the full-page axe scan described above.
+  order, a choice leading to its demo and on to BuildPath, the Back button,
+  Davinci Sphere's screens, opening the AI Companion, theme switching, and
+  the full-page axe scan. `e2e/seo.spec.ts` covers "Search engines", above.

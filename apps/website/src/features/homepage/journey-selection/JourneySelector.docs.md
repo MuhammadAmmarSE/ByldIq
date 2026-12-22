@@ -1,33 +1,14 @@
 # JourneySelector
 
-CLAUDE.md Part 10's Journey Selection Engine — five cards (Startup,
-Enterprise, Commerce, AI, Platform), one choice, which personalizes the
-rest of the homepage via `useJourneyContent` (see
-`features/homepage/shared`).
+CLAUDE.md Part 10's Journey Selection Engine and the homepage's `h1`: one
+question, five answers.
 
-## Behavior
+Choosing a card stores the journey (it survives reloads) and takes the
+visitor to `#your-path`, where `AdaptiveHero` shows a working demo of it.
+Each card is a plain link to that section, so it works without JavaScript,
+from the keyboard, and with "open in new tab".
 
-- Selecting a card persists the journey to the store (and, via Phase 0's
-  `app-store.ts`, to `localStorage`) — it survives reloads until changed.
-- A "Change journey" control appears once a journey is chosen, resetting
-  back to `null` (the generic/default homepage state).
-- Skipping the selector entirely is a valid, supported path — every
-  journey-adaptive module falls back to its `default` content.
+The visitor changes their mind with the tabs in that section or by picking
+another card, so there is no separate reset.
 
-## Accessibility
-
-Built on Radix's `RadioGroup` primitive (not the design system's circular
-`RadioGroupItem` — same ARIA pattern, styled as a card):
-
-- Native `radiogroup`/`radio` roles and `aria-checked` state, so screen
-  readers announce selection changes automatically.
-- Arrow-key roving focus between cards; Tab enters/exits the group as a
-  single stop, matching native `<input type="radio">` behavior.
-- Each card is a real button-sized touch target (`min-h-52`), never a bare
-  icon.
-
-## Analytics
-
-`journey_hovered`, `journey_selected` (includes `previousJourney` so
-"changed" vs. "first pick" is derivable), `journey_reset` — see
-`analytics.ts`.
+Analytics: `journey_hovered`, `journey_selected` (with `previousJourney`).

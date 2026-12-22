@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export interface WorkExplorerProps {
   className?: string;
   /** Prefills the search box — used by `/work/search?q=`. */
@@ -12,4 +14,6 @@ export interface WorkExplorerProps {
   headline?: string;
   /** Overrides the hero's default supporting copy for facet-specific landing pages. */
   supportingCopy?: string;
+  /** Shown right under the hero, above the case studies. */
+  spotlight?: ReactNode;
 }

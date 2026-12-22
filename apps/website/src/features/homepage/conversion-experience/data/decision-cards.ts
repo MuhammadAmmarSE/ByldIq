@@ -1,7 +1,7 @@
 import type { Journey } from "@/types/journey";
 
 export interface DecisionCardDefinition {
-  id: "book-discovery" | "buildpath" | "talk-to-byld" | "explore-knowledge" | "download-resources";
+  id: "buildpath" | "talk-to-byld" | "see-our-work";
   title: string;
   description: string;
   cta: string;
@@ -9,42 +9,32 @@ export interface DecisionCardDefinition {
   recommendedFor: Journey[];
 }
 
-/** CLAUDE.md Part 19's decision engine — multiple next steps, one recommended per journey, never forced. */
+/**
+ * CLAUDE.md Part 19's decision engine: one recommended step, two quieter
+ * ones. Every card leads somewhere that works today. There is no booking,
+ * email or newsletter card because nothing on the site can receive one
+ * yet; add it here once a real address or calendar exists.
+ */
 export const DECISION_CARDS: DecisionCardDefinition[] = [
   {
-    id: "book-discovery",
-    title: "Book Discovery",
-    description: "Talk through your project with our team — no pressure, no pitch.",
-    cta: "View availability",
-    recommendedFor: ["enterprise"],
-  },
-  {
     id: "buildpath",
-    title: "Use BuildPath",
-    description:
-      "Get a roadmap, technology recommendations, and next steps in about three minutes.",
-    cta: "Start BuildPath",
-    recommendedFor: ["startup", "commerce"],
+    title: "Plan your product",
+    description: "Answer a few questions and get a roadmap you can keep.",
+    cta: "Start planning",
+    recommendedFor: ["startup", "enterprise", "commerce", "platform"],
   },
   {
     id: "talk-to-byld",
-    title: "Talk to Byld",
-    description: "Ask questions and explore ideas with our AI companion — no booking required.",
-    cta: "Open Byld",
+    title: "Ask Byld",
+    description: "Our on-site guide explains options and trade-offs in plain words.",
+    cta: "Ask a question",
     recommendedFor: ["ai"],
   },
   {
-    id: "explore-knowledge",
-    title: "Explore Knowledge",
-    description: "Keep learning about product strategy, architecture, and engineering.",
-    cta: "Browse guides",
-    recommendedFor: ["platform"],
-  },
-  {
-    id: "download-resources",
-    title: "Download Resources",
-    description: "Planning checklists and templates you can use on your own.",
-    cta: "Get resources",
+    id: "see-our-work",
+    title: "See what we built",
+    description: "Take a closer look at Davinci Sphere, our retail platform.",
+    cta: "See Davinci Sphere",
     recommendedFor: [],
   },
 ];

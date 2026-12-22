@@ -3,21 +3,23 @@ import type { Metadata } from "next";
 import { Container } from "@/components/Container";
 import { siteConfig } from "@/config/site";
 import { WorkExplorer } from "@/features/case-studies";
+import { OurWork } from "@/features/davinci-sphere";
 import { ScrollDepthTracker } from "@/features/homepage/shared";
 import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 const description =
-  "Engineering stories, not portfolios — how five real business problems became working products, with the architecture, trade-offs, and results behind each one.";
+  "See Davinci Sphere, the AI powered retail platform we built, and how we approach architecture, trade-offs and delivery on different kinds of projects.";
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: "Our work: Davinci Sphere and engineering stories",
   description,
   alternates: { canonical: "/work" },
   openGraph: {
+    ...sharedOpenGraph,
     title: "Work",
     description,
     url: "/work",
-    type: "website",
   },
   twitter: {
     card: "summary_large_image",
@@ -43,7 +45,7 @@ export default function WorkPage() {
           ]),
         )}
       />
-      <WorkExplorer />
+      <WorkExplorer spotlight={<OurWork from="work" />} />
     </Container>
   );
 }
