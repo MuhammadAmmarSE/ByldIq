@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef, ElementType } from "react";
+import type { ComponentPropsWithRef, ElementType } from "react";
 
 export const HEADING_VARIANTS = ["display", "h1", "h2", "h3", "h4", "h5", "h6"] as const;
 
@@ -18,7 +18,7 @@ export function defaultTagFor(variant: HeadingVariant): ElementType {
   return DEFAULT_TAG[variant];
 }
 
-export interface HeadingProps extends ComponentPropsWithoutRef<"h1"> {
+export interface HeadingProps extends ComponentPropsWithRef<"h1"> {
   variant?: HeadingVariant;
   /**
    * Override the rendered element without changing the visual style — e.g.

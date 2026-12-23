@@ -22,11 +22,11 @@ describe("resolveSiteUrl", () => {
   });
 });
 
-describe("NEXT_PUBLIC_BOOKING_URL", () => {
+describe("NEXT_PUBLIC_BOOKING_API_URL", () => {
   async function load(value: string) {
     vi.resetModules();
-    vi.stubEnv("NEXT_PUBLIC_BOOKING_URL", value);
-    return (await import("./env")).env.NEXT_PUBLIC_BOOKING_URL;
+    vi.stubEnv("NEXT_PUBLIC_BOOKING_API_URL", value);
+    return (await import("./env")).env.NEXT_PUBLIC_BOOKING_API_URL;
   }
 
   afterEach(() => {
@@ -34,15 +34,19 @@ describe("NEXT_PUBLIC_BOOKING_URL", () => {
     vi.resetModules();
   });
 
-  it("treats an empty line as not set, and accepts a real link", async () => {
+  it("treats an empty line as not set, and accepts an address", async () => {
     expect(await load("")).toBeUndefined();
-    expect(await load("https://booking.example.com/a")).toBe("https://booking.example.com/a");
+    expect(await load("https://api.example.com")).toBe("https://api.example.com");
+    expect(await load("https://api.example.com/")).toBe("https://api.example.com");
+    expect(await load("http://127.0.0.1:4000")).toBe("http://127.0.0.1:4000");
   });
 
-  it.each(["javascript:alert(1)", "http://booking.example.com", "booking.example.com"])(
-    "refuses %s",
-    async (value) => {
-      await expect(load(value)).rejects.toThrow(/NEXT_PUBLIC_BOOKING_URL/);
-    },
-  );
+  it.each([
+    "javascript:alert(1)",
+    "http://api.example.com",
+    "api.example.com",
+    "https://api.example.com/v1",
+  ])("refuses %s", async (value) => {
+    await expect(load(value)).rejects.toThrow(/NEXT_PUBLIC_BOOKING_API_URL/);
+  });
 });

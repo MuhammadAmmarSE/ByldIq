@@ -29,22 +29,13 @@ test("a visitor can reach Contact from the menu, the footer, the homepage and a 
   await expect(page).toHaveURL(/\/contact$/);
 });
 
-test("the contact page copies the address and never invents a calendar", async ({
-  page,
-  context,
-}) => {
+test("the contact page copies the address", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/contact");
 
   await page.getByRole("button", { name: "Copy address" }).click();
   await expect(page.getByText("Email address copied", { exact: true }).first()).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("support@byldiq.com");
-
-  await expect(page.getByText(/online booking is coming soon/i)).toBeVisible();
-  await expect(page.getByRole("link", { name: "Suggest a time" })).toHaveAttribute(
-    "href",
-    /^mailto:support@byldiq\.com\?subject=Booking/,
-  );
 });
 
 test("the contact page fits a phone", async ({ page }) => {

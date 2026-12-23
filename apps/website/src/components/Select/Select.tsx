@@ -27,6 +27,8 @@ export function Select({
   id,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
+  "aria-describedby": ariaDescribedBy,
+  "aria-required": ariaRequired,
 }: SelectProps) {
   return (
     <SelectPrimitive.Root
@@ -40,6 +42,8 @@ export function Select({
         id={id}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
+        aria-describedby={ariaDescribedBy}
+        aria-required={ariaRequired}
         aria-invalid={invalid || undefined}
         className={cn(
           "border-border bg-surface text-foreground data-[placeholder]:text-muted flex h-10 w-full items-center justify-between gap-2 rounded-md border px-3 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50",
