@@ -125,7 +125,7 @@ export function createBookingApi({ types = [DISCOVERY_CALL] } = {}) {
     }
     if (body.email === "taken@example.com" || taken.has(body.start)) {
       taken.add(body.start);
-      return refuse(409, "SLOT_TAKEN", "Someone just took that time. Please choose another one.");
+      return refuse(409, "SLOT_TAKEN", "That time was just taken. Here are the times still free.");
     }
     if (/^https?:/.test(body.name)) {
       return refuse(400, "FIELD", "Enter your name without links or symbols.", "name");

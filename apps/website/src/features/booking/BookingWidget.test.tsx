@@ -121,7 +121,7 @@ describe("BookingWidget", () => {
     await fillIn("taken@example.com");
     await submit();
 
-    expect(await screen.findByText(/Someone just took that time/)).toBeInTheDocument();
+    expect(await screen.findByText(/That time was just taken/)).toBeInTheDocument();
     // The lost time is gone from the same day.
     await waitFor(async () => expect(await freeTimes()).toHaveLength(2));
     const [time] = await freeTimes();
