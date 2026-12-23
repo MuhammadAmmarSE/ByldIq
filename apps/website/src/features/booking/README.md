@@ -12,14 +12,14 @@ they can move or cancel it from the private link in their email.
 
 ## Turning it on
 
-Set one variable where the site is built (Vercel → Settings → Environment
-Variables), then redeploy:
+One variable, in `apps/website/.env.production`, used by production builds:
 
 ```
-NEXT_PUBLIC_BOOKING_API_URL=https://…
+NEXT_PUBLIC_BOOKING_API_URL=https://admin-api.byldiq.com
 ```
 
-It is the address of the API that keeps the calendar. Everything else is set
+The same variable set in Vercel (Settings → Environment Variables) takes its
+place at the next build. It is the address of the API that keeps the calendar. Everything else is set
 up there, not here: the kinds of call, hours, questions, wording and emails.
 The site is known to it as `byldiq` (`siteConfig.booking.site`), and only this
 site's own origin may call it from a browser.
