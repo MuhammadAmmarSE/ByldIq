@@ -7,8 +7,11 @@ export const siteConfig = {
     "Byld IQ is a product engineering company. We design and build web, mobile and AI products for startups and enterprises.",
   url: env.NEXT_PUBLIC_SITE_URL,
   contactEmail: "support@byldiq.com",
-  /** Unset until a booking page exists; `BookingCard` shows its placeholder. */
-  bookingUrl: env.NEXT_PUBLIC_BOOKING_URL,
+  /**
+   * Online booking. Without an address nothing can be booked, and the pages
+   * ask for times by email instead (see `features/booking/README.md`).
+   */
+  booking: { apiUrl: env.NEXT_PUBLIC_BOOKING_API_URL ?? "", site: "byldiq" },
   locale: "en-US",
   defaultTheme: "system",
 } as const;

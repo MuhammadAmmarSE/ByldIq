@@ -10,8 +10,4 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Placeholder: Story = {};
-
-export const WithBookingPage: Story = {
-  args: { bookingUrl: "https://booking.example.com/byld-iq" },
-};
+export const Default: Story = {};

@@ -11,4 +11,4 @@ recommended for the visitor's journey, and four common questions.
 "Contact us" under the cards opens `/contact`. It is a plain link so it never
 competes with the recommended card. Earlier versions had a calendar and a
 newsletter form here with nothing behind them; booking now lives on
-`/contact` (see `features/contact/BookingCard.docs.md`).
+`/contact` (see `features/booking/README.md`).

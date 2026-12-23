@@ -28,7 +28,7 @@ const VARIANT_ICON_COLOR: Record<ToastVariant, string> = {
   default: "text-muted",
   success: "text-success",
   warning: "text-warning",
-  danger: "text-danger",
+  danger: "text-danger-text",
 };
 
 /**

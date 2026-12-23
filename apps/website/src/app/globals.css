@@ -40,6 +40,7 @@
   --color-accent-foreground: var(--color-accent-foreground);
   --color-danger: var(--color-danger);
   --color-danger-foreground: var(--color-danger-foreground);
+  --color-danger-text: var(--color-danger-text);
   --color-success: var(--color-success);
   --color-success-foreground: var(--color-success-foreground);
   --color-warning: var(--color-warning);

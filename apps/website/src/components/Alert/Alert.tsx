@@ -25,7 +25,7 @@ const VARIANT_ICON_COLOR: Record<AlertVariant, string> = {
   info: "text-muted",
   success: "text-success",
   warning: "text-warning",
-  danger: "text-danger",
+  danger: "text-danger-text",
 };
 
 const alertStyles = cva("flex gap-3 rounded-lg border p-4", {

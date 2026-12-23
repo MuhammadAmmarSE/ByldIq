@@ -123,6 +123,10 @@
   --opacity-disabled: 0.5;
   --opacity-overlay: 0.4;
 
+  /* Error text and icons. Separate from --color-danger for the same reason:
+     that fill measures 2.8:1 as text on the dark surface. */
+  --color-danger-text: var(--color-danger);
+
   /* Blur (glass panels, backdrop overlays — used sparingly per Part 5) */
   --blur-sm: 4px;
   --blur-md: 12px;
@@ -146,6 +150,7 @@
   --color-focus-ring: var(--color-primary-400);
   --color-code-keyword: #99a3ff; /* 6.5:1 on --color-surface-raised */
   --color-code-string: #6fcf97; /* 8:1 on --color-surface-raised */
+  --color-danger-text: #fca5a5;
 
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.24);
   --shadow-md: 0 4px 12px -2px rgb(0 0 0 / 0.32);

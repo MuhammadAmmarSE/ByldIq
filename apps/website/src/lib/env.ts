@@ -29,7 +29,13 @@ const serverSchema = z.object({
 
 const clientSchema = z.object({
   NEXT_PUBLIC_SITE_URL: z.string().url().default("http://localhost:3000"),
-  NEXT_PUBLIC_BOOKING_URL: z.string().url().startsWith("https://").optional(),
+  NEXT_PUBLIC_BOOKING_API_URL: z
+    .string()
+    .regex(
+      /^(https:\/\/[^/?#\s]+|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/,
+      "must be an https:// address with nothing after the host name",
+    )
+    .optional(),
   NEXT_PUBLIC_POSTHOG_KEY: z.string().min(1).optional(),
   NEXT_PUBLIC_POSTHOG_HOST: z.string().url().optional(),
   NEXT_PUBLIC_GA_ID: z.string().min(1).optional(),
@@ -43,7 +49,8 @@ const parsedServerEnv = serverSchema.safeParse({
 const parsedClientEnv = clientSchema.safeParse({
   NEXT_PUBLIC_SITE_URL: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL, process.env.NODE_ENV),
   // `|| undefined` so an empty line copied from `.env.example` means "not set".
-  NEXT_PUBLIC_BOOKING_URL: process.env.NEXT_PUBLIC_BOOKING_URL || undefined,
+  NEXT_PUBLIC_BOOKING_API_URL:
+    process.env.NEXT_PUBLIC_BOOKING_API_URL?.replace(/\/+$/, "") || undefined,
   NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
   NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
   NEXT_PUBLIC_GA_ID: process.env.NEXT_PUBLIC_GA_ID,

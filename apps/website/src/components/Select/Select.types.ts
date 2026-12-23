@@ -19,4 +19,7 @@ export interface SelectProps {
   id?: string;
   "aria-label"?: string;
   "aria-labelledby"?: string;
+  /** The id of a visible hint or error message. */
+  "aria-describedby"?: string;
+  "aria-required"?: boolean;
 }

@@ -18,7 +18,7 @@ const buttonStyles = cva(
         outline: "border-border text-foreground border bg-transparent hover:bg-surface-raised",
         ghost: "text-foreground bg-transparent hover:bg-surface-raised",
         destructive: "bg-danger text-danger-foreground hover:opacity-90",
-        link: "text-accent h-auto p-0 underline-offset-4 hover:underline",
+        link: "text-accent underline-offset-4 hover:underline",
       },
       size: {
         sm: "h-8 px-3 text-sm",
@@ -27,6 +27,8 @@ const buttonStyles = cva(
         icon: "h-10 w-10 p-0",
       },
     },
+    // A size's height and padding would otherwise win over the variant's own.
+    compoundVariants: [{ variant: "link", className: "h-auto p-0" }],
     defaultVariants: {
       variant: "primary",
       size: "md",
